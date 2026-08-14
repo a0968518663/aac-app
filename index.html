@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="無法講話者的輔助溝通應用程式">
+  <title>輔助溝通 AAC</title>
+  <style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --bg-elevated: #141414;
+  --bg-card: #1c1c1c;
+  --text: #ffffff;
+  --text-muted: #b0b0b0;
+  --accent: #00d4ff;
+  --accent-hover: #33ddff;
+  --emergency: #ff2d2d;
+  --emergency-hover: #ff5555;
+  --success: #00e676;
+  --warning: #ffab00;
+  --border: #333333;
+  --btn-min-height: 88px;
+  --font-size-base: 20px;
+  --font-size-large: 26px;
+  --font-size-xl: 32px;
+  --radius: 16px;
+  --gap: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  padding: var(--safe-top) 0 var(--safe-bottom) 0;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.icon-btn {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.icon-btn:active {
+  background: var(--accent);
+  color: #000;
+}
+
+/* ===== Emergency ===== */
+.emergency-bar {
+  padding: 10px 12px 6px;
+  flex-shrink: 0;
+}
+
+.emergency-btn {
+  width: 100%;
+  min-height: 72px;
+  background: var(--emergency);
+  color: #fff;
+  border: 3px solid #ff6666;
+  border-radius: var(--radius);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #aa0000;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.emergency-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #aa0000;
+  background: var(--emergency-hover);
+}
+
+/* ===== Message Bar ===== */
+.message-bar {
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.message-display {
+  min-height: 64px;
+  max-height: 100px;
+  overflow-y: auto;
+  background: #000;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.message-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  min-height: 60px;
+  border: none;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.speak-btn {
+  background: var(--accent);
+  color: #000;
+}
+
+.clear-btn {
+  background: #444;
+  color: #fff;
+  flex: 0.6;
+}
+
+.action-btn.small {
+  min-height: 52px;
+  font-size: 18px;
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+
+.action-btn.secondary {
+  background: #2a2a2a;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.action-btn.danger {
+  background: #5c1a1a;
+  color: #ff8a8a;
+  border: 2px solid #aa3333;
+}
+
+/* ===== Free Text ===== */
+.free-text-area {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+#free-text {
+  flex: 1;
+  min-height: 52px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 20px;
+  padding: 0 16px;
+  outline: none;
+}
+
+#free-text:focus {
+  border-color: var(--accent);
+}
+
+/* ===== Category Nav ===== */
+.category-nav {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-btn {
+  flex: 0 0 auto;
+  min-width: 110px;
+  min-height: 70px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s;
+}
+
+.cat-btn .cat-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.cat-btn.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.35);
+}
+
+.cat-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== Phrases Grid ===== */
+.phrases-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  background: var(--bg);
+}
+
+.phrases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--gap);
+  padding-bottom: 30px;
+}
+
+.phrase-btn {
+  min-height: var(--btn-min-height);
+  background: var(--bg-card);
+  border: 3px solid #3a3a3a;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  text-align: center;
+  transition: all 0.12s;
+  box-shadow: 0 3px 0 #222;
+  word-break: break-word;
+  line-height: 1.25;
+}
+
+.phrase-btn .phrase-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.phrase-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #222;
+  background: #2a2a2a;
+  border-color: var(--accent);
+}
+
+.phrase-btn.favorite {
+  border-color: #ffab00;
+}
+
+/* ===== Caregiver Panel ===== */
+.caregiver-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: var(--bg-elevated);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0,0,0,0.6);
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.caregiver-panel.hidden {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.panel-header h2 {
+  font-size: 24px;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pin-section {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.pin-section p {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+#pin-input {
+  width: 100%;
+  min-height: 60px;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 8px;
+  background: #000;
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  color: var(--accent);
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.error {
+  color: #ff6b6b;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.tool-section {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-section h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.tool-section select,
+.tool-section input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 18px;
+  padding: 0 14px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.tool-section select:focus,
+.tool-section input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+.tool-section label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.tool-section input[type="range"] {
+  width: 100%;
+  height: 36px;
+  accent-color: var(--accent);
+}
+
+.edit-list {
+  list-style: none;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.edit-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-card);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.edit-list .phrase-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.edit-list .btn-delete {
+  background: #5c1a1a;
+  color: #ff8a8a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ===== Side Menu ===== */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 85%);
+  background: var(--bg-elevated);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 0 30px rgba(0,0,0,0.6);
+  transition: transform 0.25s ease;
+}
+
+.side-menu.hidden {
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--border);
+}
+
+.menu-list {
+  list-style: none;
+  padding: 12px;
+}
+
+.menu-item {
+  width: 100%;
+  min-height: 64px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+  padding: 0 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.menu-item:active {
+  background: var(--accent);
+  color: #000;
+}
+
+/* ===== Overlay ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 90;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* ===== Utilities ===== */
+.hidden {
+  display: none !important;
+}
+
+/* Larger screens */
+@media (min-width: 600px) {
+  .phrases-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .phrase-btn {
+    min-height: 100px;
+    font-size: 22px;
+  }
+  .phrase-btn .phrase-icon {
+    font-size: 42px;
+  }
+}
+
+/* Very large buttons option (can be toggled later) */
+body.large-buttons .phrase-btn {
+  min-height: 110px;
+  font-size: 24px;
+}
+body.large-buttons .cat-btn {
+  min-height: 80px;
+  min-width: 130px;
+}
+
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button id="btn-menu" class="icon-btn" aria-label="選單" title="選單">☰</button>
+        <h1 class="app-title">輔助溝通</h1>
+      </div>
+      <div class="header-right">
+        <button id="btn-caregiver" class="icon-btn" aria-label="照顧者模式" title="照顧者模式">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Emergency Bar -->
+    <div class="emergency-bar">
+      <button id="btn-emergency" class="emergency-btn" aria-label="緊急求助">
+        🚨 緊急求助
+      </button>
+    </div>
+
+    <!-- Message Bar -->
+    <div class="message-bar">
+      <div id="message-display" class="message-display" role="status" aria-live="polite">
+        點選下方按鈕開始溝通…
+      </div>
+      <div class="message-actions">
+        <button id="btn-speak" class="action-btn speak-btn" aria-label="朗讀">🔊 朗讀</button>
+        <button id="btn-clear" class="action-btn clear-btn" aria-label="清除">✕ 清除</button>
+      </div>
+    </div>
+
+    <!-- Free Text Input -->
+    <div class="free-text-area">
+      <input type="text" id="free-text" placeholder="直接輸入文字後按朗讀…" autocomplete="off" enterkeyhint="send">
+      <button id="btn-speak-text" class="action-btn speak-btn small">朗讀</button>
+    </div>
+
+    <!-- Categories Tabs -->
+    <nav class="category-nav" id="category-nav" role="tablist" aria-label="分類">
+      <!-- Generated by JS -->
+    </nav>
+
+    <!-- Phrases Grid -->
+    <main class="phrases-area" id="phrases-area">
+      <div class="phrases-grid" id="phrases-grid" role="tabpanel">
+        <!-- Generated by JS -->
+      </div>
+    </main>
+
+    <!-- Caregiver Panel (hidden by default) -->
+    <div id="caregiver-panel" class="caregiver-panel hidden">
+      <div class="panel-header">
+        <h2>照顧者設定</h2>
+        <button id="btn-close-caregiver" class="icon-btn">✕</button>
+      </div>
+      <div class="panel-content">
+        <div class="pin-section" id="pin-section">
+          <p>請輸入 PIN 碼進入管理（預設 0000）</p>
+          <input type="password" id="pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="輸入 PIN">
+          <button id="btn-pin-submit" class="action-btn">確認</button>
+          <p id="pin-error" class="error hidden">PIN 碼錯誤</p>
+        </div>
+
+        <div id="caregiver-tools" class="hidden">
+          <div class="tool-section">
+            <h3>新增常用語</h3>
+            <select id="new-phrase-category"></select>
+            <input type="text" id="new-phrase-text" placeholder="輸入語句內容">
+            <input type="text" id="new-phrase-icon" placeholder="圖示（選填，如 😊）" maxlength="4">
+            <button id="btn-add-phrase" class="action-btn">新增</button>
+          </div>
+
+          <div class="tool-section">
+            <h3>目前分類語句</h3>
+            <select id="edit-category-select"></select>
+            <ul id="edit-phrase-list" class="edit-list"></ul>
+          </div>
+
+          <div class="tool-section">
+            <h3>語音設定</h3>
+            <label>語速：<span id="rate-value">1.0</span></label>
+            <input type="range" id="voice-rate" min="0.6" max="1.4" step="0.1" value="1.0">
+            <label>音量：<span id="volume-value">1.0</span></label>
+            <input type="range" id="voice-volume" min="0.3" max="1.0" step="0.1" value="1.0">
+          </div>
+
+          <div class="tool-section">
+            <h3>其他</h3>
+            <button id="btn-change-pin" class="action-btn secondary">更改 PIN</button>
+            <button id="btn-export" class="action-btn secondary">匯出資料</button>
+            <button id="btn-import" class="action-btn secondary">匯入資料</button>
+            <input type="file" id="import-file" accept=".json" class="hidden">
+            <button id="btn-reset" class="action-btn danger">還原預設</button>
+            <button id="btn-exit-caregiver" class="action-btn">離開照顧者模式</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="side-menu" class="side-menu hidden">
+      <div class="menu-header">
+        <h2>選單</h2>
+        <button id="btn-close-menu" class="icon-btn">✕</button>
+      </div>
+      <ul class="menu-list">
+        <li><button id="menu-home" class="menu-item">🏠 回到主畫面</button></li>
+        <li><button id="menu-recent" class="menu-item">🕒 最近使用</button></li>
+        <li><button id="menu-favorites" class="menu-item">⭐ 我的最愛</button></li>
+        <li><button id="menu-about" class="menu-item">ℹ️ 關於</button></li>
+      </ul>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+
+<script>
+/**
+ * 輔助溝通 AAC App
+ * 大按鈕、高對比、離線可用、照顧者管理
+ */
+
+(function () {
+  'use strict';
+
+  // ===== Default Data =====
+  const DEFAULT_PIN = '0000';
+  const DEFAULT_CATEGORIES = [
+    {
+      id: 'emergency',
+      name: '緊急',
+      icon: '🚨',
+      phrases: [
+        { id: 'e1', text: '我很不舒服', icon: '😣' },
+        { id: 'e2', text: '請馬上叫護理師', icon: '👩‍⚕️' },
+        { id: 'e3', text: '我呼吸困難', icon: '😮‍💨' },
+        { id: 'e4', text: '救我', icon: '🆘' },
+        { id: 'e5', text: '我胸口很痛', icon: '💔' },
+        { id: 'e6', text: '我快不行了', icon: '⚠️' }
+      ]
+    },
+    {
+      id: 'body',
+      name: '身體感覺',
+      icon: '😣',
+      phrases: [
+        { id: 'b1', text: '我頭痛', icon: '🤕' },
+        { id: 'b2', text: '我肚子痛', icon: '🤢' },
+        { id: 'b3', text: '我很喘', icon: '😮‍💨' },
+        { id: 'b4', text: '我冷', icon: '🥶' },
+        { id: 'b5', text: '我熱', icon: '🥵' },
+        { id: 'b6', text: '我想吐', icon: '🤮' },
+        { id: 'b7', text: '我很痛', icon: '💢' },
+        { id: 'b8', text: '我全身無力', icon: '😩' },
+        { id: 'b9', text: '我嘴巴很乾', icon: '👄' },
+        { id: 'b10', text: '我眼睛不舒服', icon: '👁️' }
+      ]
+    },
+    {
+      id: 'food',
+      name: '飲食',
+      icon: '🍽️',
+      phrases: [
+        { id: 'f1', text: '我要喝水', icon: '💧' },
+        { id: 'f2', text: '我餓了', icon: '😋' },
+        { id: 'f3', text: '我要吃飯', icon: '🍚' },
+        { id: 'f4', text: '我不要吃', icon: '🚫' },
+        { id: 'f5', text: '我想喝熱的', icon: '☕' },
+        { id: 'f6', text: '我想喝冰的', icon: '🧊' },
+        { id: 'f7', text: '我吃不下', icon: '😕' },
+        { id: 'f8', text: '請幫我餵', icon: '🥄' },
+        { id: 'f9', text: '我噎到了', icon: '😲' },
+        { id: 'f10', text: '我口渴', icon: '🥤' }
+      ]
+    },
+    {
+      id: 'toilet',
+      name: '如廁清潔',
+      icon: '🚽',
+      phrases: [
+        { id: 't1', text: '我要上廁所', icon: '🚽' },
+        { id: 't2', text: '我尿濕了', icon: '💧' },
+        { id: 't3', text: '請幫我擦', icon: '🧻' },
+        { id: 't4', text: '我想洗澡', icon: '🛁' },
+        { id: 't5', text: '請幫我換衣服', icon: '👕' },
+        { id: 't6', text: '我大便了', icon: '💩' },
+        { id: 't7', text: '請幫我擦臉', icon: '🧼' },
+        { id: 't8', text: '我想刷牙', icon: '🪥' }
+      ]
+    },
+    {
+      id: 'position',
+      name: '姿勢移動',
+      icon: '🛏️',
+      phrases: [
+        { id: 'p1', text: '請幫我翻身', icon: '🔄' },
+        { id: 'p2', text: '我想坐起來', icon: '🧘' },
+        { id: 'p3', text: '我躺太久了', icon: '⏰' },
+        { id: 'p4', text: '請幫我起來', icon: '🆙' },
+        { id: 'p5', text: '我想躺下', icon: '🛌' },
+        { id: 'p6', text: '請調高床頭', icon: '⬆️' },
+        { id: 'p7', text: '請調低床頭', icon: '⬇️' },
+        { id: 'p8', text: '我想換個姿勢', icon: '🔃' }
+      ]
+    },
+    {
+      id: 'emotion',
+      name: '情緒',
+      icon: '😊',
+      phrases: [
+        { id: 'm1', text: '我很痛', icon: '😣' },
+        { id: 'm2', text: '我很害怕', icon: '😨' },
+        { id: 'm3', text: '我很累', icon: '😴' },
+        { id: 'm4', text: '我開心', icon: '😊' },
+        { id: 'm5', text: '謝謝你', icon: '🙏' },
+        { id: 'm6', text: '我難過', icon: '😢' },
+        { id: 'm7', text: '我生氣', icon: '😠' },
+        { id: 'm8', text: '我很好', icon: '👍' },
+        { id: 'm9', text: '我覺得孤單', icon: '🥺' },
+        { id: 'm10', text: '我想家人', icon: '👨‍👩‍👧' }
+      ]
+    },
+    {
+      id: 'help',
+      name: '請求協助',
+      icon: '🙋',
+      phrases: [
+        { id: 'h1', text: '請幫我', icon: '🙋' },
+        { id: 'h2', text: '請等一下', icon: '✋' },
+        { id: 'h3', text: '再說一次', icon: '🔁' },
+        { id: 'h4', text: '我聽不懂', icon: '❓' },
+        { id: 'h5', text: '請拿遙控器', icon: '📺' },
+        { id: 'h6', text: '請開燈', icon: '💡' },
+        { id: 'h7', text: '請關燈', icon: '🌑' },
+        { id: 'h8', text: '請幫我拿東西', icon: '🤲' },
+        { id: 'h9', text: '我想看時間', icon: '🕐' },
+        { id: 'h10', text: '請幫我打電話', icon: '📞' }
+      ]
+    },
+    {
+      id: 'social',
+      name: '社交其他',
+      icon: '💬',
+      phrases: [
+        { id: 's1', text: '你好', icon: '👋' },
+        { id: 's2', text: '早安', icon: '🌅' },
+        { id: 's3', text: '晚安', icon: '🌙' },
+        { id: 's4', text: '再見', icon: '👋' },
+        { id: 's5', text: '我想休息', icon: '😌' },
+        { id: 's6', text: '我想看外面', icon: '🪟' },
+        { id: 's7', text: '我想聽音樂', icon: '🎵' },
+        { id: 's8', text: '我想看電視', icon: '📺' },
+        { id: 's9', text: '請跟我說話', icon: '🗣️' },
+        { id: 's10', text: '我愛你', icon: '❤️' }
+      ]
+    },
+    {
+      id: 'custom',
+      name: '自訂',
+      icon: '✏️',
+      phrases: []
+    }
+  ];
+
+  // ===== State =====
+  let state = {
+    categories: [],
+    currentCategoryId: 'body',
+    message: [],
+    pin: DEFAULT_PIN,
+    caregiverUnlocked: false,
+    voiceRate: 1.0,
+    voiceVolume: 1.0,
+    recent: [],
+    favorites: []
+  };
+
+  // ===== DOM =====
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => document.querySelectorAll(sel);
+
+  const els = {
+    categoryNav: $('#category-nav'),
+    phrasesGrid: $('#phrases-grid'),
+    messageDisplay: $('#message-display'),
+    freeText: $('#free-text'),
+    caregiverPanel: $('#caregiver-panel'),
+    pinSection: $('#pin-section'),
+    caregiverTools: $('#caregiver-tools'),
+    pinInput: $('#pin-input'),
+    pinError: $('#pin-error'),
+    sideMenu: $('#side-menu'),
+    overlay: $('#overlay'),
+    newPhraseCategory: $('#new-phrase-category'),
+    newPhraseText: $('#new-phrase-text'),
+    newPhraseIcon: $('#new-phrase-icon'),
+    editCategorySelect: $('#edit-category-select'),
+    editPhraseList: $('#edit-phrase-list'),
+    voiceRate: $('#voice-rate'),
+    voiceVolume: $('#voice-volume'),
+    rateValue: $('#rate-value'),
+    volumeValue: $('#volume-value')
+  };
+
+  // ===== Storage =====
+  function loadData() {
+    try {
+      const saved = localStorage.getItem('aac_data_v1');
+      if (saved) {
+        const data = JSON.parse(saved);
+        state.categories = data.categories || structuredClone(DEFAULT_CATEGORIES);
+        state.pin = data.pin || DEFAULT_PIN;
+        state.voiceRate = data.voiceRate ?? 1.0;
+        state.voiceVolume = data.voiceVolume ?? 1.0;
+        state.recent = data.recent || [];
+        state.favorites = data.favorites || [];
+        state.currentCategoryId = data.lastCategory || 'body';
+      } else {
+        state.categories = structuredClone(DEFAULT_CATEGORIES);
+      }
+    } catch (e) {
+      console.error('Load error', e);
+      state.categories = structuredClone(DEFAULT_CATEGORIES);
+    }
+  }
+
+  function saveData() {
+    try {
+      const data = {
+        categories: state.categories,
+        pin: state.pin,
+        voiceRate: state.voiceRate,
+        voiceVolume: state.voiceVolume,
+        recent: state.recent.slice(0, 30),
+        favorites: state.favorites,
+        lastCategory: state.currentCategoryId
+      };
+      localStorage.setItem('aac_data_v1', JSON.stringify(data));
+    } catch (e) {
+      console.error('Save error', e);
+    }
+  }
+
+  // ===== Speech =====
+  function speak(text) {
+    if (!text || !window.speechSynthesis) return;
+
+    window.speechSynthesis.cancel();
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'zh-TW';
+    utter.rate = state.voiceRate;
+    utter.volume = state.voiceVolume;
+    utter.pitch = 1.0;
+
+    // Prefer zh-TW or zh-CN voice
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.lang === 'zh-TW' || v.lang === 'zh_TW') ||
+                      voices.find(v => v.lang.startsWith('zh'));
+    if (preferred) utter.voice = preferred;
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Ensure voices are loaded
+  if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = () => {};
+    // Trigger load
+    window.speechSynthesis.getVoices();
+  }
+
+  // ===== Render =====
+  function renderCategories() {
+    els.categoryNav.innerHTML = '';
+    state.categories.forEach(cat => {
+      if (cat.id === 'emergency') return; // emergency has dedicated button
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn' + (cat.id === state.currentCategoryId ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', cat.id === state.currentCategoryId);
+      btn.dataset.id = cat.id;
+      btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span>${cat.name}</span>`;
+      btn.addEventListener('click', () => {
+        state.currentCategoryId = cat.id;
+        renderCategories();
+        renderPhrases();
+        saveData();
+      });
+      els.categoryNav.appendChild(btn);
+    });
+  }
+
+  function renderPhrases() {
+    const cat = state.categories.find(c => c.id === state.currentCategoryId);
+    els.phrasesGrid.innerHTML = '';
+
+    if (!cat || !cat.phrases.length) {
+      els.phrasesGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px 20px;font-size:20px;">此分類尚無語句<br>請由照顧者新增</p>`;
+      return;
+    }
+
+    cat.phrases.forEach(phrase => {
+      const btn = document.createElement('button');
+      btn.className = 'phrase-btn';
+      btn.dataset.id = phrase.id;
+      btn.innerHTML = `
+        <span class="phrase-icon">${phrase.icon || '💬'}</span>
+        <span>${phrase.text}</span>
+      `;
+      btn.addEventListener('click', () => onPhraseClick(phrase));
+      els.phrasesGrid.appendChild(btn);
+    });
+  }
+
+  function updateMessageDisplay() {
+    if (state.message.length === 0) {
+      els.messageDisplay.textContent = '點選下方按鈕開始溝通…';
+      els.messageDisplay.style.color = '#666';
+    } else {
+      els.messageDisplay.textContent = state.message.join('　');
+      els.messageDisplay.style.color = 'var(--accent)';
+    }
+  }
+
+  function renderCaregiverSelects() {
+    const cats = state.categories.filter(c => c.id !== 'emergency');
+    const options = cats.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+    els.newPhraseCategory.innerHTML = options;
+    els.editCategorySelect.innerHTML = options;
+    els.editCategorySelect.value = state.currentCategoryId === 'emergency' ? 'custom' : state.currentCategoryId;
+    renderEditList();
+  }
+
+  function renderEditList() {
+    const catId = els.editCategorySelect.value;
+    const cat = state.categories.find(c => c.id === catId);
+    els.editPhraseList.innerHTML = '';
+    if (!cat) return;
+
+    cat.phrases.forEach(p => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="phrase-text">${p.icon || ''} ${p.text}</span>
+        <button class="btn-delete" data-id="${p.id}">刪除</button>
+      `;
+      li.querySelector('.btn-delete').addEventListener('click', () => {
+        if (confirm(`確定刪除「${p.text}」？`)) {
+          cat.phrases = cat.phrases.filter(x => x.id !== p.id);
+          saveData();
+          renderEditList();
+          if (state.currentCategoryId === catId) renderPhrases();
+        }
+      });
+      els.editPhraseList.appendChild(li);
+    });
+  }
+
+  // ===== Actions =====
+  function onPhraseClick(phrase) {
+    speak(phrase.text);
+    state.message.push(phrase.text);
+    updateMessageDisplay();
+
+    // Recent
+    state.recent = state.recent.filter(r => r.id !== phrase.id);
+    state.recent.unshift({ ...phrase, catId: state.currentCategoryId });
+    if (state.recent.length > 30) state.recent.pop();
+    saveData();
+  }
+
+  function speakMessage() {
+    if (state.message.length === 0) return;
+    speak(state.message.join('，'));
+  }
+
+  function clearMessage() {
+    state.message = [];
+    updateMessageDisplay();
+  }
+
+  function emergencySpeak() {
+    const texts = ['緊急！請馬上過來！', '我需要緊急協助！', '救我！'];
+    const text = texts[Math.floor(Math.random() * texts.length)];
+    speak(text);
+    // Also flash or something, but keep simple
+    const btn = $('#btn-emergency');
+    btn.style.transform = 'scale(1.05)';
+    setTimeout(() => btn.style.transform = '', 200);
+  }
+
+  // ===== Caregiver =====
+  function openCaregiver() {
+    state.caregiverUnlocked = false;
+    els.pinSection.classList.remove('hidden');
+    els.caregiverTools.classList.add('hidden');
+    els.pinInput.value = '';
+    els.pinError.classList.add('hidden');
+    els.caregiverPanel.classList.remove('hidden');
+    els.overlay.classList.remove('hidden');
+    setTimeout(() => els.pinInput.focus(), 100);
+  }
+
+  function closeCaregiver() {
+    els.caregiverPanel.classList.add('hidden');
+    els.overlay.classList.add('hidden');
+    state.caregiverUnlocked = false;
+  }
+
+  function tryUnlock() {
+    const entered = els.pinInput.value.trim();
+    if (entered === state.pin) {
+      state.caregiverUnlocked = true;
+      els.pinSection.classList.add('hidden');
+      els.caregiverTools.classList.remove('hidden');
+      els.voiceRate.value = state.voiceRate;
+      els.voiceVolume.value = state.voiceVolume;
+      els.rateValue.textContent = state.voiceRate.toFixed(1);
+      els.volumeValue.textContent = state.voiceVolume.toFixed(1);
+      renderCaregiverSelects();
+    } else {
+      els.pinError.classList.remove('hidden');
+      els.pinInput.value = '';
+      els.pinInput.focus();
+    }
+  }
+
+  function addPhrase() {
+    const catId = els.newPhraseCategory.value;
+    const text = els.newPhraseText.value.trim();
+    const icon = els.newPhraseIcon.value.trim() || '💬';
+    if (!text) {
+      alert('請輸入語句內容');
+      return;
+    }
+    const cat = state.categories.find(c => c.id === catId);
+    if (!cat) return;
+
+    const newPhrase = {
+      id: 'c' + Date.now(),
+      text,
+      icon
+    };
+    cat.phrases.push(newPhrase);
+    els.newPhraseText.value = '';
+    els.newPhraseIcon.value = '';
+    saveData();
+    renderEditList();
+    if (state.currentCategoryId === catId) renderPhrases();
+    alert('已新增！');
+  }
+
+  // ===== Menu =====
+  function openMenu() {
+    els.sideMenu.classList.remove('hidden');
+    els.overlay.classList.remove('hidden');
+  }
+
+  function closeMenu() {
+    els.sideMenu.classList.add('hidden');
+    if (els.caregiverPanel.classList.contains('hidden')) {
+      els.overlay.classList.add('hidden');
+    }
+  }
+
+  // ===== Event Bindings =====
+  function bindEvents() {
+    // Message
+    $('#btn-speak').addEventListener('click', speakMessage);
+    $('#btn-clear').addEventListener('click', clearMessage);
+
+    // Free text
+    $('#btn-speak-text').addEventListener('click', () => {
+      const t = els.freeText.value.trim();
+      if (t) {
+        speak(t);
+        state.message.push(t);
+        updateMessageDisplay();
+        els.freeText.value = '';
+      }
+    });
+    els.freeText.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        $('#btn-speak-text').click();
+      }
+    });
+
+    // Emergency
+    $('#btn-emergency').addEventListener('click', emergencySpeak);
+
+    // Caregiver
+    $('#btn-caregiver').addEventListener('click', openCaregiver);
+    $('#btn-close-caregiver').addEventListener('click', closeCaregiver);
+    $('#btn-pin-submit').addEventListener('click', tryUnlock);
+    els.pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
+    $('#btn-add-phrase').addEventListener('click', addPhrase);
+    els.editCategorySelect.addEventListener('change', renderEditList);
+
+    els.voiceRate.addEventListener('input', () => {
+      state.voiceRate = parseFloat(els.voiceRate.value);
+      els.rateValue.textContent = state.voiceRate.toFixed(1);
+      saveData();
+    });
+    els.voiceVolume.addEventListener('input', () => {
+      state.voiceVolume = parseFloat(els.voiceVolume.value);
+      els.volumeValue.textContent = state.voiceVolume.toFixed(1);
+      saveData();
+    });
+
+    $('#btn-exit-caregiver').addEventListener('click', closeCaregiver);
+
+    $('#btn-change-pin').addEventListener('click', () => {
+      const newPin = prompt('請輸入新的 PIN 碼（4-6 位數字）', state.pin);
+      if (newPin && /^\d{4,6}$/.test(newPin)) {
+        state.pin = newPin;
+        saveData();
+        alert('PIN 已更新');
+      } else if (newPin !== null) {
+        alert('PIN 必須是 4 到 6 位數字');
+      }
+    });
+
+    $('#btn-export').addEventListener('click', () => {
+      const data = {
+        categories: state.categories,
+        pin: state.pin,
+        voiceRate: state.voiceRate,
+        voiceVolume: state.voiceVolume,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aac-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $('#btn-import').addEventListener('click', () => {
+      $('#import-file').click();
+    });
+    $('#import-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.categories) {
+            state.categories = data.categories;
+            if (data.pin) state.pin = data.pin;
+            if (data.voiceRate) state.voiceRate = data.voiceRate;
+            if (data.voiceVolume) state.voiceVolume = data.voiceVolume;
+            saveData();
+            renderCategories();
+            renderPhrases();
+            renderCaregiverSelects();
+            alert('匯入成功！');
+          } else {
+            alert('檔案格式不正確');
+          }
+        } catch (err) {
+          alert('匯入失敗：' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    $('#btn-reset').addEventListener('click', () => {
+      if (confirm('確定要還原成預設語句嗎？自訂內容會消失！')) {
+        state.categories = structuredClone(DEFAULT_CATEGORIES);
+        saveData();
+        renderCategories();
+        renderPhrases();
+        renderCaregiverSelects();
+        alert('已還原預設');
+      }
+    });
+
+    // Menu
+    $('#btn-menu').addEventListener('click', openMenu);
+    $('#btn-close-menu').addEventListener('click', closeMenu);
+    $('#menu-home').addEventListener('click', () => {
+      state.currentCategoryId = 'body';
+      renderCategories();
+      renderPhrases();
+      closeMenu();
+    });
+    $('#menu-recent').addEventListener('click', () => {
+      closeMenu();
+      // Simple recent view
+      els.phrasesGrid.innerHTML = '';
+      if (state.recent.length === 0) {
+        els.phrasesGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px;">尚無最近使用記錄</p>';
+        return;
+      }
+      // Temporarily show recent as phrases
+      state.recent.slice(0, 20).forEach(phrase => {
+        const btn = document.createElement('button');
+        btn.className = 'phrase-btn';
+        btn.innerHTML = `<span class="phrase-icon">${phrase.icon || '💬'}</span><span>${phrase.text}</span>`;
+        btn.addEventListener('click', () => onPhraseClick(phrase));
+        els.phrasesGrid.appendChild(btn);
+      });
+      // Highlight no category
+      $$('.cat-btn').forEach(b => b.classList.remove('active'));
+    });
+    $('#menu-favorites').addEventListener('click', () => {
+      closeMenu();
+      alert('我的最愛功能即將推出，目前可先使用「自訂」分類收藏常用語。');
+    });
+    $('#menu-about').addEventListener('click', () => {
+      closeMenu();
+      alert('輔助溝通 AAC v1.0\n專為無法講話者設計\n大按鈕、高對比、離線可用\n\n支援照顧者管理與自訂語句');
+    });
+
+    // Overlay close
+    els.overlay.addEventListener('click', () => {
+      closeMenu();
+      closeCaregiver();
+    });
+  }
+
+  // ===== Init =====
+  function init() {
+    loadData();
+    renderCategories();
+    renderPhrases();
+    updateMessageDisplay();
+    bindEvents();
+
+    // Set initial rate/volume display
+    els.voiceRate.value = state.voiceRate;
+    els.voiceVolume.value = state.voiceVolume;
+
+    // Prevent zoom on double tap (iOS)
+    let lastTouch = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouch <= 300) e.preventDefault();
+      lastTouch = now;
+    }, { passive: false });
+  }
+
+  // Register Service Worker for offline
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.log('SW registration failed:', err);
+    });
+  }
+
+  // Start
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
