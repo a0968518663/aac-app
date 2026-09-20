@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="無法講話者的輔助溝通應用程式">
   <title>輔助溝通 AAC</title>
   <style>
 /* ===== Reset & Base ===== */
@@ -75,10 +73,28 @@ body {
   flex-shrink: 0;
 }
 
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .app-title {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.5px;
+}
+
+.mode-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .icon-btn {
@@ -126,6 +142,78 @@ body {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #aa0000;
   background: var(--emergency-hover);
+}
+
+/* ===== Quick home buttons ===== */
+.quick-area {
+  padding: 6px 10px 4px;
+  flex-shrink: 0;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quick-btn {
+  min-height: 64px;
+  border: 3px solid #333;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 3px 0 #111;
+}
+
+.quick-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111;
+}
+
+.quick-yes { background: #128a3e; border-color: #1fd36a; }
+.quick-no { background: #6b1d1d; border-color: #ff6b6b; }
+.quick-pain { background: #b35a00; border-color: #ffab00; }
+.quick-breath { background: #5a2d00; border-color: #ff8a3d; }
+.quick-toilet { background: #1a3d66; border-color: #4da3ff; }
+.quick-water { background: #0b4f63; border-color: #00d4ff; }
+.quick-hungry { background: #5a3d00; border-color: #ffc14d; }
+.quick-help { background: #3d1a66; border-color: #c084fc; }
+.quick-rest { background: #1a3a4a; border-color: #7dd3fc; }
+.quick-turn { background: #1f3d2a; border-color: #4ade80; }
+.quick-cold { background: #16324a; border-color: #67e8f9; }
+.quick-thanks { background: #4a1f3d; border-color: #f9a8d4; }
+
+.compose-toggle {
+  width: calc(100% - 20px);
+  margin: 4px 10px 6px;
+  min-height: 42px;
+  background: #222;
+  color: #ddd;
+  border: 2px solid #444;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.compose-toggle.open {
+  background: #16313a;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.compose-panel {
+  flex-shrink: 0;
+}
+
+.compose-panel.hidden {
+  display: none !important;
 }
 
 /* ===== Message Bar ===== */
@@ -212,18 +300,122 @@ body {
 
 #free-text {
   flex: 1;
-  min-height: 44px;
-  background: var(--bg-card);
-  border: 2px solid var(--border);
+  min-height: 52px;
+  background: #000;
+  border: 2px solid var(--accent);
   border-radius: 10px;
-  color: var(--text);
-  font-size: 18px;
-  padding: 0 12px;
+  color: #fff;
+  font-size: 20px;
+  padding: 8px 12px;
   outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+  pointer-events: auto;
 }
 
 #free-text:focus {
   border-color: var(--accent);
+}
+
+.user-add-bar {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px 8px;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+#user-need-text {
+  flex: 1;
+  min-height: 48px;
+  background: #000;
+  border: 2px solid #555;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 18px;
+  padding: 0 12px;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#user-need-text:focus {
+  border-color: var(--accent);
+}
+
+.core-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+
+.core-btn {
+  min-height: 52px;
+  border: 3px solid #3a3a3a;
+  border-radius: 12px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.core-btn:active {
+  background: var(--accent);
+  color: #000;
+}
+
+.core-me { border-color: #7dd3fc; }
+.core-want { border-color: #86efac; }
+.core-no { border-color: #fca5a5; }
+.core-ok { border-color: #fde68a; }
+.core-pain { border-color: #fdba74; }
+.core-help { border-color: #d8b4fe; }
+
+@media (max-width: 420px) {
+  .core-bar { grid-template-columns: repeat(3, 1fr); }
+  .core-btn { min-height: 56px; font-size: 20px; }
+}
+
+.type-panel {
+  padding: 16px 12px;
+}
+.type-hint {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+#type-text {
+  width: 100%;
+  min-height: 120px;
+  background: #000;
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  font-size: 22px;
+  padding: 12px;
+  outline: none;
+  resize: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+body.child-mode #type-text {
+  background: #fff;
+  color: #2b1b00;
+}
+.type-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.type-actions .action-btn {
+  flex: 1;
+  min-height: 56px;
 }
 
 /* ===== Category Nav ===== */
@@ -509,6 +701,8 @@ body {
   z-index: 100;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 8px 0 30px rgba(0,0,0,0.6);
   transition: transform 0.25s ease;
 }
@@ -549,6 +743,71 @@ body {
 .menu-item:active {
   background: var(--accent);
   color: #000;
+}
+
+.menu-add-section {
+  padding: 8px 12px 24px;
+  border-top: 2px solid var(--border);
+}
+
+.menu-add-section h3 {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.menu-hint {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.menu-add-section input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  background: #000;
+  border: 2px solid #555;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 18px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.help-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-elevated);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-panel.hidden {
+  display: none !important;
+}
+
+.help-content h3 {
+  color: var(--accent);
+  margin: 16px 0 8px;
+  font-size: 20px;
+}
+
+.help-content ol {
+  padding-left: 24px;
+  line-height: 1.7;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.help-content li {
+  margin-bottom: 8px;
 }
 
 /* ===== Overlay ===== */
@@ -611,6 +870,133 @@ body.large-buttons .cat-btn {
   }
 }
 
+.tour {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px calc(20px + env(safe-area-inset-bottom));
+}
+.tour.hidden { display: none !important; }
+.tour-card {
+  width: 100%;
+  max-width: 420px;
+  background: #161616;
+  color: #fff;
+  border: 2px solid #00d4ff;
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+}
+.tour-anim {
+  height: 92px;
+  border-radius: 14px;
+  background: #0d0d0d;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.tour-finger {
+  font-size: 34px;
+  animation: tap 1.1s ease-in-out infinite;
+}
+.tour-demo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tour-chip {
+  min-width: 54px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border: 2px solid #555;
+}
+.tour-chip.on {
+  border-color: #00d4ff;
+  background: #00d4ff;
+  color: #000;
+  animation: pop 1.1s ease-in-out infinite;
+}
+@keyframes tap {
+  0%, 60%, 100% { transform: translate(18px, 10px) scale(1); opacity: .35; }
+  30% { transform: translate(0, 0) scale(1.15); opacity: 1; }
+}
+@keyframes pop {
+  0%, 55%, 100% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+}
+.tour-step { color: #00d4ff; font-size: 14px; font-weight: 700; }
+.tour-card h2 { font-size: 22px; margin: 4px 0 8px; }
+.tour-card p#tour-text { color: #ddd; font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
+.tour-actions { display: flex; gap: 8px; }
+.tour-btn {
+  flex: 1;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: #00d4ff;
+  color: #000;
+  font-size: 18px;
+  font-weight: 800;
+}
+.tour-btn.ghost {
+  background: #2a2a2a;
+  color: #ccc;
+}
+
+/* ===== Child mode ===== */
+body.child-mode {
+  --bg: #fff6e8;
+  --bg-elevated: #ffe3b3;
+  --bg-card: #ffffff;
+  --text: #2b1b00;
+  --text-muted: #7a5a28;
+  --accent: #ff7a00;
+  --accent-hover: #ff9a33;
+  --border: #f0c48a;
+  --emergency: #ff3b3b;
+}
+
+body.child-mode .message-display {
+  background: #fff;
+  color: #ff7a00;
+  border-color: #ff7a00;
+}
+
+body.child-mode .phrase-btn {
+  background: #fff;
+  color: #2b1b00;
+  border-color: #ffd08a;
+  box-shadow: 0 4px 0 #f0c48a;
+}
+
+body.child-mode .cat-btn.active {
+  background: #ff7a00;
+  color: #fff;
+  border-color: #ff7a00;
+}
+
+body.child-mode .mode-btn {
+  background: #fff;
+  color: #c05600;
+  border-color: #c05600;
+}
+
+body.child-mode .core-btn {
+  background: #fff;
+  color: #2b1b00;
+}
+
   </style>
 </head>
 <body>
@@ -623,6 +1009,7 @@ body.large-buttons .cat-btn {
         <h1 class="app-title">輔助溝通</h1>
       </div>
       <div class="header-right">
+        <button id="btn-mode" class="mode-btn" aria-label="切換模式">🧒 兒童</button>
         <button id="btn-caregiver" class="icon-btn" aria-label="照顧者模式" title="照顧者模式">⚙️</button>
       </div>
     </header>
@@ -634,22 +1021,18 @@ body.large-buttons .cat-btn {
       </button>
     </div>
 
-    <!-- Message Bar -->
+    <!-- Sentence strip -->
     <div class="message-bar">
       <div id="message-display" class="message-display" role="status" aria-live="polite">
-        點選下方按鈕開始溝通…
+        點選下方開始說話
       </div>
       <div class="message-actions">
         <button id="btn-speak" class="action-btn speak-btn" aria-label="朗讀">🔊 朗讀</button>
-        <button id="btn-clear" class="action-btn clear-btn" aria-label="清除">✕ 清除</button>
+        <button id="btn-clear" class="action-btn clear-btn" aria-label="清除">✕</button>
       </div>
     </div>
 
-    <!-- Free Text Input -->
-    <div class="free-text-area">
-      <input type="text" id="free-text" placeholder="直接輸入文字後按朗讀…" autocomplete="off" enterkeyhint="send">
-      <button id="btn-speak-text" class="action-btn speak-btn small">朗讀</button>
-    </div>
+    <div class="core-bar" id="core-bar" aria-label="核心詞"></div>
 
     <!-- Categories Tabs -->
     <nav class="category-nav" id="category-nav" role="tablist" aria-label="分類">
@@ -658,8 +1041,14 @@ body.large-buttons .cat-btn {
 
     <!-- Phrases Grid -->
     <main class="phrases-area" id="phrases-area">
-      <div class="phrases-grid" id="phrases-grid" role="tabpanel">
-        <!-- Generated by JS -->
+      <div class="phrases-grid" id="phrases-grid" role="tabpanel"></div>
+      <div id="type-panel" class="type-panel hidden">
+        <p class="type-hint">打你想說的話，再按朗讀</p>
+        <textarea id="type-text" rows="3" placeholder="在這裡打字…" autocomplete="off"></textarea>
+        <div class="type-actions">
+          <button id="btn-type-speak" class="action-btn speak-btn">🔊 朗讀</button>
+          <button id="btn-type-add" class="action-btn">＋ 加入句子列</button>
+        </div>
       </div>
     </main>
 
@@ -720,11 +1109,73 @@ body.large-buttons .cat-btn {
         <button id="btn-close-menu" class="icon-btn">✕</button>
       </div>
       <ul class="menu-list">
+        <li><button id="menu-mode-adult" class="menu-item">👨‍⚕️ 切換成人模式</button></li>
+        <li><button id="menu-mode-child" class="menu-item">🧒 切換兒童模式</button></li>
         <li><button id="menu-home" class="menu-item">🏠 回到主畫面</button></li>
         <li><button id="menu-recent" class="menu-item">🕒 最近使用</button></li>
         <li><button id="menu-favorites" class="menu-item">⭐ 我的最愛</button></li>
+        <li><button id="menu-tour" class="menu-item">🎬 觀看引導</button></li>
+        <li><button id="menu-help" class="menu-item">📘 使用說明</button></li>
         <li><button id="menu-about" class="menu-item">ℹ️ 關於</button></li>
       </ul>
+      <div class="menu-add-section">
+        <h3>新增我的需求</h3>
+        <p class="menu-hint">新增後會出現在「自訂」分類</p>
+        <input type="text" id="user-need-text" placeholder="例如：請幫我擦藥" autocomplete="off">
+        <button id="btn-add-need" class="action-btn speak-btn">＋ 新增到自訂</button>
+        <h3>打字朗讀</h3>
+        <input type="text" id="free-text" placeholder="輸入後按朗讀" autocomplete="off" enterkeyhint="send">
+        <button id="btn-speak-text" class="action-btn speak-btn small">朗讀這句</button>
+      </div>
+    </div>
+
+    <div id="help-panel" class="help-panel hidden">
+      <div class="panel-header">
+        <h2>使用說明</h2>
+        <button id="btn-close-help" class="icon-btn">✕</button>
+      </div>
+      <div class="panel-content help-content">
+        <h3>給使用者</h3>
+        <ol>
+          <li>點分類（身體感覺、飲食、情緒…）</li>
+          <li>再點語句，手機就會朗讀</li>
+          <li>也可在上方輸入框自己打字後按「朗讀」</li>
+          <li>緊急時按紅色「緊急求助」</li>
+        </ol>
+        <h3>新增自己的句子</h3>
+        <ol>
+          <li>點左上角選單 ☰</li>
+          <li>在「新增我的需求」輸入句子</li>
+          <li>按「新增到自訂」</li>
+          <li>到「自訂」分類就能使用</li>
+          <li>長按自訂句子可以刪除</li>
+        </ol>
+        <h3>切換成人／兒童</h3>
+        <ol>
+          <li>點右上角「🧒 兒童」或「👨‍⚕️ 成人」</li>
+          <li>也可在選單裡切換</li>
+          <li>兩種模式的自訂語句會分開保存</li>
+        </ol>
+        <h3>給照顧者</h3>
+        <ol>
+          <li>點右上角 ⚙️</li>
+          <li>輸入 PIN（預設 0000）</li>
+          <li>可新增、刪除語句，也可調整語速音量</li>
+        </ol>
+      </div>
+    </div>
+
+    <div id="tour" class="tour hidden" aria-live="polite">
+      <div class="tour-card">
+        <div class="tour-anim" id="tour-anim"></div>
+        <p class="tour-step" id="tour-step">1 / 5</p>
+        <h2 id="tour-title">歡迎使用</h2>
+        <p id="tour-text">這是給無法講話的人用的溝通板。</p>
+        <div class="tour-actions">
+          <button id="tour-skip" class="tour-btn ghost">跳過</button>
+          <button id="tour-next" class="tour-btn">下一步</button>
+        </div>
+      </div>
     </div>
 
     <!-- Overlay -->
@@ -734,6 +1185,7 @@ body.large-buttons .cat-btn {
   <script src="app.js"></script>
 
 <script>
+
 /**
  * 輔助溝通 AAC App
  * 大按鈕、高對比、離線可用、照顧者管理
@@ -772,7 +1224,32 @@ body.large-buttons .cat-btn {
         { id: 'b7', text: '我很痛', icon: '💢' },
         { id: 'b8', text: '我全身無力', icon: '😩' },
         { id: 'b9', text: '我嘴巴很乾', icon: '👄' },
-        { id: 'b10', text: '我眼睛不舒服', icon: '👁️' }
+        { id: 'b10', text: '我眼睛不舒服', icon: '👁️' },
+        { id: 'b11', text: '我頭暈', icon: '💫' },
+        { id: 'b12', text: '我胸口悶', icon: '💓' },
+        { id: 'b13', text: '我心悸', icon: '💗' },
+        { id: 'b14', text: '我發燒', icon: '🌡️' },
+        { id: 'b15', text: '我發冷發抖', icon: '🌨️' },
+        { id: 'b16', text: '我皮膚癢', icon: '🫠' },
+        { id: 'b17', text: '我傷口痛', icon: '🩹' },
+        { id: 'b18', text: '我腰痛', icon: '🔙' },
+        { id: 'b19', text: '我腳痛', icon: '🦵' },
+        { id: 'b20', text: '我手麻', icon: '✋' },
+        { id: 'b21', text: '我腳麻', icon: '🦶' },
+        { id: 'b22', text: '我抽筋', icon: '⚡' },
+        { id: 'b23', text: '我喉嚨痛', icon: '🗣️' },
+        { id: 'b24', text: '我咳嗽', icon: '🤧' },
+        { id: 'b25', text: '我痰很多', icon: '💧' },
+        { id: 'b26', text: '請幫我抽痰', icon: '🫁' },
+        { id: 'b27', text: '我呼吸不順', icon: '😮‍💨' },
+        { id: 'b28', text: '我睡不著', icon: '🌙' },
+        { id: 'b29', text: '我很想睡', icon: '😪' },
+        { id: 'b30', text: '我尿急', icon: '🚽' },
+        { id: 'b31', text: '我便秘', icon: '😣' },
+        { id: 'b32', text: '我腹瀉', icon: '💦' },
+        { id: 'b33', text: '我肚子脹', icon: '🎈' },
+        { id: 'b34', text: '我耳朵不舒服', icon: '👂' },
+        { id: 'b35', text: '我鼻子不通', icon: '👃' }
       ]
     },
     {
@@ -836,7 +1313,25 @@ body.large-buttons .cat-btn {
         { id: 'm7', text: '我生氣', icon: '😠' },
         { id: 'm8', text: '我很好', icon: '👍' },
         { id: 'm9', text: '我覺得孤單', icon: '🥺' },
-        { id: 'm10', text: '我想家人', icon: '👨‍👩‍👧' }
+        { id: 'm10', text: '我想家人', icon: '👨‍👩‍👧' },
+        { id: 'm11', text: '我焦慮', icon: '😰' },
+        { id: 'm12', text: '我不安', icon: '😟' },
+        { id: 'm13', text: '我很緊張', icon: '😬' },
+        { id: 'm14', text: '我很平靜', icon: '😌' },
+        { id: 'm15', text: '我很無聊', icon: '😑' },
+        { id: 'm16', text: '我很失望', icon: '😞' },
+        { id: 'm17', text: '我很感動', icon: '🥹' },
+        { id: 'm18', text: '我很抱歉', icon: '🙇' },
+        { id: 'm19', text: '對不起', icon: '🙏' },
+        { id: 'm20', text: '請不要離開', icon: '✋' },
+        { id: 'm21', text: '我想哭', icon: '😭' },
+        { id: 'm22', text: '我想說話', icon: '💬' },
+        { id: 'm23', text: '請陪我一下', icon: '🤝' },
+        { id: 'm24', text: '我需要安靜', icon: '🤫' },
+        { id: 'm25', text: '我覺得被忽略', icon: '🫥' },
+        { id: 'm26', text: '我愛你', icon: '❤️' },
+        { id: 'm27', text: '我想見醫師', icon: '🩺' },
+        { id: 'm28', text: '我今天心情不好', icon: '🌧️' }
       ]
     },
     {
@@ -878,7 +1373,92 @@ body.large-buttons .cat-btn {
       name: '自訂',
       icon: '✏️',
       phrases: []
+    },
+    {
+      id: 'type',
+      name: '打字',
+      icon: '⌨️',
+      phrases: []
     }
+  ];
+
+  const CHILD_CATEGORIES = [
+    {
+      id: 'emergency', name: '緊急', icon: '🚨',
+      phrases: [
+        { id: 'ce1', text: '快來幫我', icon: '🆘' },
+        { id: 'ce2', text: '我好痛', icon: '😢' },
+        { id: 'ce3', text: '我好不舒服', icon: '😣' },
+        { id: 'ce4', text: '我要找媽媽', icon: '👩' },
+        { id: 'ce5', text: '我要找爸爸', icon: '👨' }
+      ]
+    },
+    {
+      id: 'body', name: '身體', icon: '🤕',
+      phrases: [
+        { id: 'cb1', text: '頭好痛', icon: '🤕' },
+        { id: 'cb2', text: '肚子好痛', icon: '😣' },
+        { id: 'cb3', text: '好冷', icon: '🥶' },
+        { id: 'cb4', text: '好熱', icon: '🥵' },
+        { id: 'cb5', text: '想吐', icon: '🤮' },
+        { id: 'cb6', text: '好癢', icon: '🫠' },
+        { id: 'cb7', text: '我咳嗽', icon: '🤧' },
+        { id: 'cb8', text: '喉嚨痛', icon: '🗣️' },
+        { id: 'cb9', text: '好累', icon: '😪' },
+        { id: 'cb10', text: '傷口痛', icon: '🩹' }
+      ]
+    },
+    {
+      id: 'food', name: '吃喝', icon: '🍎',
+      phrases: [
+        { id: 'cf1', text: '我要喝水', icon: '💧' },
+        { id: 'cf2', text: '我肚子餓', icon: '😋' },
+        { id: 'cf3', text: '我要吃飯', icon: '🍚' },
+        { id: 'cf4', text: '不要吃', icon: '🚫' },
+        { id: 'cf5', text: '想吃點心', icon: '🍪' },
+        { id: 'cf6', text: '想喝牛奶', icon: '🥛' },
+        { id: 'cf7', text: '我想吃水果', icon: '🍓' }
+      ]
+    },
+    {
+      id: 'toilet', name: '廁所', icon: '🚽',
+      phrases: [
+        { id: 'ct1', text: '我要尿尿', icon: '🚽' },
+        { id: 'ct2', text: '我要大便', icon: '💩' },
+        { id: 'ct3', text: '褲子濕了', icon: '💧' },
+        { id: 'ct4', text: '想洗澡', icon: '🛁' },
+        { id: 'ct5', text: '換衣服', icon: '👕' }
+      ]
+    },
+    {
+      id: 'emotion', name: '心情', icon: '😊',
+      phrases: [
+        { id: 'cm1', text: '我開心', icon: '😄' },
+        { id: 'cm2', text: '我難過', icon: '😢' },
+        { id: 'cm3', text: '我害怕', icon: '😨' },
+        { id: 'cm4', text: '我生氣', icon: '😠' },
+        { id: 'cm5', text: '想媽媽', icon: '👩' },
+        { id: 'cm6', text: '想爸爸', icon: '👨' },
+        { id: 'cm7', text: '想抱抱', icon: '🤗' },
+        { id: 'cm8', text: '謝謝', icon: '🙏' },
+        { id: 'cm9', text: '我愛你', icon: '❤️' }
+      ]
+    },
+    {
+      id: 'want', name: '我想要', icon: '⭐',
+      phrases: [
+        { id: 'cw1', text: '我想玩', icon: '🧸' },
+        { id: 'cw2', text: '想看卡通', icon: '📺' },
+        { id: 'cw3', text: '想睡覺', icon: '😴' },
+        { id: 'cw4', text: '想出門', icon: '🚪' },
+        { id: 'cw5', text: '不要', icon: '🙅' },
+        { id: 'cw6', text: '好，可以', icon: '👍' },
+        { id: 'cw7', text: '再一次', icon: '🔁' },
+        { id: 'cw8', text: '請陪我', icon: '🤝' }
+      ]
+    },
+    { id: 'custom', name: '自訂', icon: '✏️', phrases: [] },
+    { id: 'type', name: '打字', icon: '⌨️', phrases: [] }
   ];
 
   // ===== State =====
@@ -891,7 +1471,9 @@ body.large-buttons .cat-btn {
     voiceRate: 1.0,
     voiceVolume: 1.0,
     recent: [],
-    favorites: []
+    favorites: [],
+    mode: 'adult',
+    childCategories: []
   };
 
   // ===== DOM =====
@@ -934,13 +1516,70 @@ body.large-buttons .cat-btn {
         state.recent = data.recent || [];
         state.favorites = data.favorites || [];
         state.currentCategoryId = data.lastCategory || 'body';
+        state.mode = data.mode === 'child' ? 'child' : 'adult';
+        state.childCategories = data.childCategories || structuredClone(CHILD_CATEGORIES);
+        mergeNewDefaults();
       } else {
         state.categories = structuredClone(DEFAULT_CATEGORIES);
+        state.childCategories = structuredClone(CHILD_CATEGORIES);
       }
     } catch (e) {
       console.error('Load error', e);
       state.categories = structuredClone(DEFAULT_CATEGORIES);
     }
+  }
+
+  function mergeList(targetArr, defaults) {
+    defaults.forEach((defCat) => {
+      let cat = targetArr.find((c) => c.id === defCat.id);
+      if (!cat) {
+        targetArr.push(structuredClone(defCat));
+        return;
+      }
+      const have = new Set((cat.phrases || []).map((p) => p.id));
+      defCat.phrases.forEach((p) => {
+        if (!have.has(p.id)) cat.phrases.push(p);
+      });
+    });
+  }
+
+  function mergeNewDefaults() {
+    mergeList(state.categories, DEFAULT_CATEGORIES);
+    if (!state.childCategories || !state.childCategories.length) {
+      state.childCategories = structuredClone(CHILD_CATEGORIES);
+    }
+    mergeList(state.childCategories, CHILD_CATEGORIES);
+    saveData();
+  }
+
+  function getCats() {
+    return state.mode === 'child' ? state.childCategories : state.categories;
+  }
+
+  function applyMode() {
+    const child = state.mode === 'child';
+    document.body.classList.toggle('child-mode', child);
+    const title = document.querySelector('.app-title');
+    if (title) title.textContent = child ? '兒童溝通' : '輔助溝通';
+    const em = document.getElementById('btn-emergency');
+    if (em) em.textContent = child ? '🚨 快來幫我' : '🚨 緊急求助';
+    const modeBtn = document.getElementById('btn-mode');
+    if (modeBtn) modeBtn.textContent = child ? '👨‍⚕️ 成人' : '🧒 兒童';
+    if (state.message.length === 0 && els.messageDisplay) {
+      els.messageDisplay.textContent = child ? '點一點，告訴大家你想說什麼' : '點選下方按鈕開始溝通…';
+    }
+    const ids = getCats().map(c => c.id);
+    if (!ids.includes(state.currentCategoryId)) state.currentCategoryId = 'body';
+    renderCore();
+    renderCategories();
+    renderPhrases();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    saveData();
+    applyMode();
+    closeMenu();
   }
 
   function saveData() {
@@ -952,7 +1591,9 @@ body.large-buttons .cat-btn {
         voiceVolume: state.voiceVolume,
         recent: state.recent.slice(0, 30),
         favorites: state.favorites,
-        lastCategory: state.currentCategoryId
+        lastCategory: state.currentCategoryId,
+        mode: state.mode,
+        childCategories: state.childCategories
       };
       localStorage.setItem('aac_data_v1', JSON.stringify(data));
     } catch (e) {
@@ -988,10 +1629,36 @@ body.large-buttons .cat-btn {
     window.speechSynthesis.getVoices();
   }
 
+  const CORE_WORDS = [
+    { text: '我', cls: 'core-me' },
+    { text: '要', cls: 'core-want' },
+    { text: '不', cls: 'core-no' },
+    { text: '好', cls: 'core-ok' },
+    { text: '痛', cls: 'core-pain' },
+    { text: '幫我', cls: 'core-help' }
+  ];
+
+  function renderCore() {
+    const bar = document.getElementById('core-bar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    CORE_WORDS.forEach((w) => {
+      const btn = document.createElement('button');
+      btn.className = 'core-btn ' + w.cls;
+      btn.textContent = w.text;
+      btn.addEventListener('click', () => {
+        speak(w.text);
+        state.message.push(w.text);
+        updateMessageDisplay();
+      });
+      bar.appendChild(btn);
+    });
+  }
+
   // ===== Render =====
   function renderCategories() {
     els.categoryNav.innerHTML = '';
-    state.categories.forEach(cat => {
+    getCats().forEach(cat => {
       if (cat.id === 'emergency') return; // emergency has dedicated button
       const btn = document.createElement('button');
       btn.className = 'cat-btn' + (cat.id === state.currentCategoryId ? ' active' : '');
@@ -1010,7 +1677,18 @@ body.large-buttons .cat-btn {
   }
 
   function renderPhrases() {
-    const cat = state.categories.find(c => c.id === state.currentCategoryId);
+    const typePanel = document.getElementById('type-panel');
+    if (state.currentCategoryId === 'type') {
+      els.phrasesGrid.classList.add('hidden');
+      if (typePanel) typePanel.classList.remove('hidden');
+      const box = document.getElementById('type-text');
+      if (box) setTimeout(() => box.focus(), 50);
+      return;
+    }
+    if (typePanel) typePanel.classList.add('hidden');
+    els.phrasesGrid.classList.remove('hidden');
+
+    const cat = getCats().find(c => c.id === state.currentCategoryId);
     els.phrasesGrid.innerHTML = '';
 
     if (!cat || !cat.phrases.length) {
@@ -1027,11 +1705,22 @@ body.large-buttons .cat-btn {
         <span>${phrase.text}</span>
       `;
       btn.addEventListener('click', () => onPhraseClick(phrase));
+      if (cat.id === 'custom') {
+        btn.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          if (confirm('刪除「' + phrase.text + '」？')) {
+            cat.phrases = cat.phrases.filter(x => x.id !== phrase.id);
+            saveData();
+            renderPhrases();
+          }
+        });
+      }
       els.phrasesGrid.appendChild(btn);
     });
   }
 
   function updateMessageDisplay() {
+    if (!els.messageDisplay) return;
     if (state.message.length === 0) {
       els.messageDisplay.textContent = '點選下方按鈕開始溝通…';
       els.messageDisplay.style.color = '#666';
@@ -1042,7 +1731,7 @@ body.large-buttons .cat-btn {
   }
 
   function renderCaregiverSelects() {
-    const cats = state.categories.filter(c => c.id !== 'emergency');
+    const cats = getCats().filter(c => c.id !== 'emergency' && c.id !== 'type');
     const options = cats.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
     els.newPhraseCategory.innerHTML = options;
     els.editCategorySelect.innerHTML = options;
@@ -1052,7 +1741,7 @@ body.large-buttons .cat-btn {
 
   function renderEditList() {
     const catId = els.editCategorySelect.value;
-    const cat = state.categories.find(c => c.id === catId);
+    const cat = getCats().find(c => c.id === catId);
     els.editPhraseList.innerHTML = '';
     if (!cat) return;
 
@@ -1151,7 +1840,7 @@ body.large-buttons .cat-btn {
       alert('請輸入語句內容');
       return;
     }
-    const cat = state.categories.find(c => c.id === catId);
+    const cat = getCats().find(c => c.id === catId);
     if (!cat) return;
 
     const newPhrase = {
@@ -1204,6 +1893,52 @@ body.large-buttons .cat-btn {
       }
     });
 
+    const typeText = $('#type-text');
+    $('#btn-type-speak').addEventListener('click', () => {
+      const t = typeText.value.trim();
+      if (!t) return;
+      speak(t);
+      state.message = [t];
+      updateMessageDisplay();
+    });
+    $('#btn-type-add').addEventListener('click', () => {
+      const t = typeText.value.trim();
+      if (!t) return;
+      speak(t);
+      state.message.push(t);
+      updateMessageDisplay();
+      typeText.value = '';
+    });
+
+    const addNeed = () => {
+      const input = $('#user-need-text');
+      const text = input.value.trim();
+      if (!text) {
+        alert('請先輸入要新增的需求');
+        return;
+      }
+      let cat = getCats().find(c => c.id === 'custom');
+      if (!cat) {
+        cat = { id: 'custom', name: '自訂', icon: '✏️', phrases: [] };
+        getCats().push(cat);
+      }
+      cat.phrases.push({ id: 'u' + Date.now(), text, icon: '💬' });
+      input.value = '';
+      state.currentCategoryId = 'custom';
+      saveData();
+      renderCategories();
+      renderPhrases();
+      closeMenu();
+      alert('已新增到「自訂」');
+    };
+    $('#btn-add-need').addEventListener('click', addNeed);
+    $('#user-need-text').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addNeed();
+      }
+    });
+
     // Emergency
     $('#btn-emergency').addEventListener('click', emergencySpeak);
 
@@ -1244,6 +1979,8 @@ body.large-buttons .cat-btn {
     $('#btn-export').addEventListener('click', () => {
       const data = {
         categories: state.categories,
+        childCategories: state.childCategories,
+        mode: state.mode,
         pin: state.pin,
         voiceRate: state.voiceRate,
         voiceVolume: state.voiceVolume,
@@ -1270,6 +2007,8 @@ body.large-buttons .cat-btn {
           const data = JSON.parse(ev.target.result);
           if (data.categories) {
             state.categories = data.categories;
+            if (data.childCategories) state.childCategories = data.childCategories;
+            if (data.mode) state.mode = data.mode;
             if (data.pin) state.pin = data.pin;
             if (data.voiceRate) state.voiceRate = data.voiceRate;
             if (data.voiceVolume) state.voiceVolume = data.voiceVolume;
@@ -1291,7 +2030,11 @@ body.large-buttons .cat-btn {
 
     $('#btn-reset').addEventListener('click', () => {
       if (confirm('確定要還原成預設語句嗎？自訂內容會消失！')) {
-        state.categories = structuredClone(DEFAULT_CATEGORIES);
+        if (state.mode === 'child') {
+          state.childCategories = structuredClone(CHILD_CATEGORIES);
+        } else {
+          state.categories = structuredClone(DEFAULT_CATEGORIES);
+        }
         saveData();
         renderCategories();
         renderPhrases();
@@ -1301,6 +2044,12 @@ body.large-buttons .cat-btn {
     });
 
     // Menu
+    $('#btn-mode').addEventListener('click', () => {
+      setMode(state.mode === 'child' ? 'adult' : 'child');
+    });
+    $('#menu-mode-adult').addEventListener('click', () => setMode('adult'));
+    $('#menu-mode-child').addEventListener('click', () => setMode('child'));
+
     $('#btn-menu').addEventListener('click', openMenu);
     $('#btn-close-menu').addEventListener('click', closeMenu);
     $('#menu-home').addEventListener('click', () => {
@@ -1332,37 +2081,106 @@ body.large-buttons .cat-btn {
       closeMenu();
       alert('我的最愛功能即將推出，目前可先使用「自訂」分類收藏常用語。');
     });
+    $('#menu-tour').addEventListener('click', () => {
+      closeMenu();
+      startTour(true);
+    });
+    $('#menu-help').addEventListener('click', () => {
+      closeMenu();
+      $('#help-panel').classList.remove('hidden');
+      els.overlay.classList.remove('hidden');
+    });
+    $('#btn-close-help').addEventListener('click', () => {
+      $('#help-panel').classList.add('hidden');
+      els.overlay.classList.add('hidden');
+    });
     $('#menu-about').addEventListener('click', () => {
       closeMenu();
-      alert('輔助溝通 AAC v1.0\n專為無法講話者設計\n大按鈕、高對比、離線可用\n\n支援照顧者管理與自訂語句');
+      alert('輔助溝通 AAC\n專為無法講話者設計\n大按鈕、高對比、可自訂語句');
     });
 
     // Overlay close
     els.overlay.addEventListener('click', () => {
       closeMenu();
       closeCaregiver();
+      $('#help-panel').classList.add('hidden');
     });
+  }
+
+  const TOUR_STEPS = [
+    {
+      title: '這是溝通板',
+      text: '無法講話時，點格子就能讓手機幫你說話。',
+      anim: '<div class="tour-demo"><span class="tour-chip on">痛</span><span class="tour-finger">👆</span></div>'
+    },
+    {
+      title: '先點核心詞',
+      text: '上面固定的「我、要、不、好、痛、幫我」位置不會變，可以組句子。',
+      anim: '<div class="tour-demo"><span class="tour-chip on">我</span><span class="tour-chip on">要</span><span class="tour-chip">水</span><span class="tour-finger">👆</span></div>'
+    },
+    {
+      title: '再點下面的格子',
+      text: '先選分類，再點句子。點了會出現在上方句子列。',
+      anim: '<div class="tour-demo"><span class="tour-chip">飲食</span><span class="tour-chip on">喝水</span><span class="tour-finger">👆</span></div>'
+    },
+    {
+      title: '按朗讀',
+      text: '組好句子後，按藍色「朗讀」，手機會念出來。',
+      anim: '<div class="tour-demo"><span class="tour-chip on">🔊 朗讀</span><span class="tour-finger">👆</span></div>'
+    },
+    {
+      title: '可以切換模式',
+      text: '右上角可切成人／兒童。選單裡還能再看一次引導。',
+      anim: '<div class="tour-demo"><span class="tour-chip on">🧒 兒童</span><span class="tour-finger">👆</span></div>'
+    }
+  ];
+
+  let tourIndex = 0;
+
+  function renderTour() {
+    const step = TOUR_STEPS[tourIndex];
+    $('#tour-step').textContent = (tourIndex + 1) + ' / ' + TOUR_STEPS.length;
+    $('#tour-title').textContent = step.title;
+    $('#tour-text').textContent = step.text;
+    $('#tour-anim').innerHTML = step.anim;
+    $('#tour-next').textContent = tourIndex === TOUR_STEPS.length - 1 ? '開始使用' : '下一步';
+  }
+
+  function startTour(force) {
+    if (!force && localStorage.getItem('aac_tour_done') === '1') return;
+    tourIndex = 0;
+    renderTour();
+    $('#tour').classList.remove('hidden');
+  }
+
+  function endTour() {
+    localStorage.setItem('aac_tour_done', '1');
+    $('#tour').classList.add('hidden');
+  }
+
+  function nextTour() {
+    if (tourIndex >= TOUR_STEPS.length - 1) {
+      endTour();
+      return;
+    }
+    tourIndex += 1;
+    renderTour();
   }
 
   // ===== Init =====
   function init() {
     loadData();
-    renderCategories();
-    renderPhrases();
-    updateMessageDisplay();
     bindEvents();
+    applyMode();
+    updateMessageDisplay();
 
     // Set initial rate/volume display
     els.voiceRate.value = state.voiceRate;
     els.voiceVolume.value = state.voiceVolume;
 
-    // Prevent zoom on double tap (iOS)
-    let lastTouch = 0;
-    document.addEventListener('touchend', (e) => {
-      const now = Date.now();
-      if (now - lastTouch <= 300) e.preventDefault();
-      lastTouch = now;
-    }, { passive: false });
+    $('#tour-next').addEventListener('click', nextTour);
+    $('#tour-skip').addEventListener('click', endTour);
+    startTour(false);
   }
 
   // Register Service Worker for offline
@@ -1379,6 +2197,7 @@ body.large-buttons .cat-btn {
     init();
   }
 })();
+
 
 </script>
 </body>
