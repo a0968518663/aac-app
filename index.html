@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0a0a0a">
-  <title>輔助溝通 AAC</title>
+  <meta name="description" content="高對比、觸控友善的輔助溝通 AAC 網站，支援語音朗讀、成人與兒童模式，以及照顧者管理。">
+    <title>輔助溝通 AAC</title>
   <style>
 /* ===== Reset & Base ===== */
 *, *::before, *::after {
@@ -242,7 +243,142 @@ body {
 .message-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
+
+.message-token {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 2px 4px 2px 0;
+  padding: 4px 10px;
+  border: 2px solid #1689a0;
+  border-radius: 10px;
+  background: #102b32;
+  color: var(--accent);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.message-token:active { background: var(--accent); color: #000; }
+.message-token::after { content: ' ×'; color: #9defff; font-size: 16px; }
+.message-token:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.undo-btn { background: #5a4311; color: #ffe6a3; }
+.undo-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.backspace-btn { background: #713c18; color: #ffd6a3; }
+
+.emergency-status {
+  min-height: 0;
+  margin: 0 10px 6px;
+  padding: 0;
+  border-radius: 10px;
+  color: #ffd6d6;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.emergency-status.active {
+  min-height: 42px;
+  padding: 8px 10px;
+  background: #8d1f1f;
+  border: 2px solid #ff7777;
+  animation: emergency-status-flash 0.7s steps(2, end) infinite;
+}
+.emergency-cancel {
+  display: block;
+  width: calc(100% - 20px);
+  min-height: 44px;
+  margin: 0 10px 6px;
+  border: 2px solid #ffaaaa;
+  border-radius: 10px;
+  background: #351414;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+.emergency-btn.alerting { animation: emergency-button-pulse 0.8s ease-in-out infinite alternate; }
+@keyframes emergency-button-pulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.45); }
+}
+@keyframes emergency-status-flash {
+  0%, 100% { background: #8d1f1f; box-shadow: 0 0 4px rgba(255,45,45,0.35); }
+  50% { background: #e52f2f; box-shadow: 0 0 24px rgba(255,45,45,1); }
+}
+
+
+.phrase-search {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border);
+}
+.phrase-search input {
+  flex: 1;
+  min-height: 48px;
+  min-width: 0;
+  border: 2px solid #555;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font-size: 19px;
+  padding: 0 12px;
+}
+.phrase-search input:focus { border-color: var(--accent); outline: none; }
+.phrase-search button {
+  min-width: 58px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+.phrase-search button.hidden { display: none; }
+.view-title {
+  min-height: 30px;
+  padding: 2px 2px 8px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+}
+.phrase-favorite {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  z-index: 2;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 2px;
+  border: 2px solid #80651d;
+  border-radius: 50%;
+  background: #241e0c;
+  color: #ffd45c;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.phrase-favorite.is-favorite { background: #ffb300; color: #251800; }
+.phrase-recording-badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 3px 5px;
+  border: 2px solid #4aa3a2;
+  border-radius: 999px;
+  background: #102f31;
+  color: #9ff7ee;
+  font-size: 16px;
+  line-height: 1;
+}
+.phrase-btn::after { pointer-events: none; }
+
 
 .action-btn {
   flex: 1;
@@ -262,6 +398,19 @@ body {
 .speak-btn {
   background: var(--accent);
   color: #000;
+}
+
+.bilingual-btn {
+  background: #0b6e69;
+  color: #fff;
+  border: 2px solid #34c7bc;
+  font-size: 16px;
+}
+
+.bilingual-btn.is-off {
+  background: #3a3a3a;
+  color: #ddd;
+  border-color: #666;
 }
 
 .clear-btn {
@@ -419,6 +568,29 @@ body.child-mode #type-text {
 }
 
 /* ===== Category Nav ===== */
+.category-nav-wrap {
+  position: relative;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+}
+.category-nav-wrap::after {
+  content: '›';
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 0;
+  bottom: 2px;
+  width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  color: var(--accent);
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(90deg, transparent, var(--bg-elevated) 68%);
+}
 .category-nav {
   display: flex;
   gap: 8px;
@@ -434,6 +606,31 @@ body.child-mode #type-text {
 .category-nav::-webkit-scrollbar {
   display: none;
 }
+.menu-add-section label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+.menu-add-section input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 2px 0 12px;
+}
+.menu-select {
+  width: 100%;
+  min-height: 48px;
+  margin: 2px 0 10px;
+  padding: 0 10px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 18px;
+}
+.voice-notice { min-height: 20px; color: #ffd36a; font-weight: 700; }
+
 
 .cat-btn {
   flex: 0 0 auto;
@@ -539,6 +736,119 @@ body.child-mode #type-text {
   border-color: #ffab00;
 }
 
+/* ===== Taiwanese picture mode ===== */
+.taigi-banner {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  background: #172f36;
+  color: #b9f5ff;
+  border-bottom: 2px solid #2e7180;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+.taigi-banner-icon { font-size: 30px; }
+body.taigi-mode .taigi-banner { display: flex; }
+body.taigi-mode #btn-bilingual { display: none !important; }
+body.taigi-mode .message-display {
+  min-height: 56px;
+  display: block;
+  color: var(--accent) !important;
+}
+body.taigi-mode .phrases-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+body.taigi-mode .phrase-btn {
+  min-height: 150px;
+  padding: 18px 8px;
+  border-color: #2f6974;
+  background: #14252a;
+}
+body.taigi-mode .phrase-btn .phrase-icon { font-size: 72px; }
+body.taigi-mode .phrase-btn .phrase-text {
+  display: block;
+  color: #b9f5ff;
+  font-size: 18px;
+}
+body.taigi-mode .phrase-btn:active { background: #24515b; border-color: #8deeff; }
+body.taigi-mode .cat-btn {
+  min-width: 76px;
+  min-height: 76px;
+  padding: 6px;
+  background: #172327;
+  border-color: #2f6974;
+}
+body.taigi-mode .cat-btn .cat-icon { font-size: 38px; }
+body.taigi-mode .cat-btn span:not(.cat-icon) { display: none; }
+body.taigi-mode .emergency-btn { min-height: 68px; }
+
+/* ===== Plain text mode ===== */
+body.text-mode .phrase-icon,
+body.text-mode .cat-icon,
+body.text-mode .taigi-banner-icon { display: none !important; }
+body.text-mode .phrase-btn {
+  min-height: 96px;
+  padding: 16px 12px;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+body.text-mode .phrase-btn .phrase-text { display: block !important; }
+body.text-mode .cat-btn {
+  min-width: 132px;
+  min-height: 58px;
+  padding: 10px 12px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+body.text-mode .cat-btn span:not(.cat-icon) { display: block !important; }
+body.text-mode .message-display {
+  min-height: 64px;
+  color: var(--accent) !important;
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+body.text-mode .message-display::before { display: none; }
+body.text-mode .icon-btn {
+  width: auto;
+  min-width: 58px;
+  padding: 0 10px;
+  font-size: 16px;
+}
+body.text-mode.taigi-mode .phrases-grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+body.text-mode.taigi-mode .phrase-btn {
+  min-height: 96px;
+  background: #14252a;
+}
+body.text-mode.taigi-mode .phrase-btn .phrase-text { display: block !important; }
+body.text-mode.taigi-mode .cat-btn span:not(.cat-icon) { display: block !important; }
+
+.taigi-toggle { border-color: #53d7c7; color: #8ff7e8; }
+.taigi-toggle.is-on { background: #1b766c; color: #fff; border-color: #8ff7e8; }
+.taigi-recorder-note { color: var(--text-muted); font-size: 15px; line-height: 1.5; margin: 6px 0 12px; }
+.taigi-recorder-category { color: var(--accent); font-size: 17px; font-weight: 800; margin: 14px 0 6px; }
+.taigi-recorder-row { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.taigi-recorder-label { flex: 1; min-width: 0; font-size: 16px; line-height: 1.25; }
+.taigi-recorder-status { display: block; color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+.taigi-recorder-row button { min-height: 40px; padding: 0 8px; border: 2px solid var(--border); border-radius: 9px; background: var(--bg-card); color: var(--text); font-size: 15px; font-weight: 700; }
+.taigi-recorder-row button.recording { background: #8f2020; border-color: #ff7777; color: #fff; }
+@media (max-width: 420px) {
+  .app-title { display: none; }
+  .header-left, .header-right { gap: 4px; }
+  .mode-btn { padding: 0 4px; font-size: 12px; }
+  .taigi-toggle { max-width: 86px; overflow: hidden; white-space: nowrap; }
+  body.taigi-mode #btn-mode { display: none; }
+  body.taigi-mode .phrase-btn { min-height: 132px; }
+  body.taigi-mode .phrase-btn .phrase-icon { font-size: 62px; }
+}
+
 /* ===== Caregiver Panel ===== */
 .caregiver-panel {
   position: fixed;
@@ -605,6 +915,27 @@ body.child-mode #type-text {
   outline: none;
 }
 
+#first-pin-new,
+#first-pin-confirm {
+  width: 100%;
+  min-height: 64px;
+  box-sizing: border-box;
+  font-size: 25px;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 5px;
+  background: #000;
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  color: var(--accent);
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+#first-pin-new:focus,
+#first-pin-confirm:focus { border-color: #fff; }
+
 .error {
   color: #ff6b6b;
   margin-top: 12px;
@@ -615,12 +946,6 @@ body.child-mode #type-text {
   margin-bottom: 28px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
-}
-
-.tool-section h3 {
-  font-size: 20px;
-  margin-bottom: 12px;
-  color: var(--accent);
 }
 
 .tool-section select,
@@ -876,11 +1201,12 @@ body.large-buttons .cat-btn {
   background: rgba(0,0,0,0.72);
   z-index: 200;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   padding: 16px 12px calc(20px + env(safe-area-inset-bottom));
 }
 .tour.hidden { display: none !important; }
+.tour { z-index: 1000; }
 .tour-card {
   width: 100%;
   max-width: 420px;
@@ -938,7 +1264,7 @@ body.large-buttons .cat-btn {
 .tour-step { color: #00d4ff; font-size: 14px; font-weight: 700; }
 .tour-card h2 { font-size: 22px; margin: 4px 0 8px; }
 .tour-card p#tour-text { color: #ddd; font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
-.tour-actions { display: flex; gap: 8px; }
+.tour-actions { position: relative; z-index: 2; display: flex; gap: 8px; }
 .tour-btn {
   flex: 1;
   min-height: 48px;
@@ -956,49 +1282,104 @@ body.large-buttons .cat-btn {
 
 /* ===== Child mode ===== */
 body.child-mode {
-  --bg: #fff6e8;
-  --bg-elevated: #ffe3b3;
+  --bg: #fff4fb;
+  --bg-elevated: #ffe8f4;
   --bg-card: #ffffff;
-  --text: #2b1b00;
-  --text-muted: #7a5a28;
-  --accent: #ff7a00;
-  --accent-hover: #ff9a33;
-  --border: #f0c48a;
-  --emergency: #ff3b3b;
+  --text: #4a235a;
+  --text-muted: #9a6aa8;
+  --accent: #ff6bb5;
+  --accent-hover: #ff8cc8;
+  --border: #ffd0ea;
+  --emergency: #ff5a7a;
+  --radius: 24px;
+  background:
+    radial-gradient(circle at 12% 8%, #ffe3a8 0 18%, transparent 19%),
+    radial-gradient(circle at 88% 12%, #c8f0ff 0 16%, transparent 17%),
+    radial-gradient(circle at 82% 90%, #ffd0f0 0 20%, transparent 21%),
+    #fff4fb;
 }
+
+body.child-mode .header,
+body.child-mode .message-bar,
+body.child-mode .core-bar,
+body.child-mode .category-nav {
+  background: rgba(255,255,255,0.86);
+  border-bottom-color: #ffd0ea;
+}
+
+body.child-mode .app-title { color: #d94f9a; }
 
 body.child-mode .message-display {
   background: #fff;
-  color: #ff7a00;
-  border-color: #ff7a00;
+  color: #d94f9a;
+  border: 3px solid #ff9ad5;
+  border-radius: 20px;
 }
 
-body.child-mode .phrase-btn {
-  background: #fff;
-  color: #2b1b00;
-  border-color: #ffd08a;
-  box-shadow: 0 4px 0 #f0c48a;
+body.child-mode .speak-btn {
+  background: #7ee0c8;
+  color: #08463a;
+  border-radius: 999px;
 }
 
-body.child-mode .cat-btn.active {
-  background: #ff7a00;
-  color: #fff;
-  border-color: #ff7a00;
-}
-
+body.child-mode .clear-btn,
+body.child-mode .icon-btn,
 body.child-mode .mode-btn {
-  background: #fff;
-  color: #c05600;
-  border-color: #c05600;
+  border-radius: 999px;
+}
+
+body.child-mode .emergency-btn {
+  background: #ff7aa0;
+  border-color: #ffd0e0;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #e85a86;
 }
 
 body.child-mode .core-btn {
+  color: #4a235a;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #ffd0ea;
+}
+body.child-mode .core-me { background: #d9f4ff; border-color: #7ad3ff; }
+body.child-mode .core-want { background: #d9ffe8; border-color: #7ae0a8; }
+body.child-mode .core-no { background: #ffe0e6; border-color: #ff8aa0; }
+body.child-mode .core-ok { background: #fff4c2; border-color: #ffd36a; }
+body.child-mode .core-pain { background: #ffe3c2; border-color: #ffb36a; }
+body.child-mode .core-help { background: #f0e0ff; border-color: #c9a0ff; }
+
+body.child-mode .cat-btn {
   background: #fff;
-  color: #2b1b00;
+  border-radius: 18px;
+  border-color: #ffd0ea;
+  color: #4a235a;
+}
+body.child-mode .cat-btn.active {
+  background: #ff6bb5;
+  color: #fff;
+  border-color: #ff6bb5;
+}
+
+body.child-mode .phrase-btn {
+  color: #4a235a;
+  border: 3px solid #ffd0ea;
+  border-radius: 24px;
+  box-shadow: 0 5px 0 #ffc2e4;
+}
+body.child-mode .phrase-btn:nth-child(3n) { background: #fff7d6; }
+body.child-mode .phrase-btn:nth-child(3n+1) { background: #e8fff6; }
+body.child-mode .phrase-btn:nth-child(3n+2) { background: #ffeaf6; }
+
+body.child-mode .mode-btn {
+  background: #fff;
+  color: #d94f9a;
+  border-color: #ff9ad5;
 }
 
   </style>
-</head>
+										
+		
+		
+		</head>
 <body>
 
   <div id="app">
@@ -1010,6 +1391,7 @@ body.child-mode .core-btn {
       </div>
       <div class="header-right">
         <button id="btn-mode" class="mode-btn" aria-label="切換模式">🧒 兒童</button>
+        <button id="btn-taigi" class="mode-btn taigi-toggle" aria-label="台語看圖模式" aria-pressed="false">🗣️ 台語看圖</button>
         <button id="btn-caregiver" class="icon-btn" aria-label="照顧者模式" title="照顧者模式">⚙️</button>
       </div>
     </header>
@@ -1019,6 +1401,13 @@ body.child-mode .core-btn {
       <button id="btn-emergency" class="emergency-btn" aria-label="緊急求助">
         🚨 緊急求助
       </button>
+      <div id="emergency-status" class="emergency-status" role="status" aria-live="assertive"></div>
+      <button id="btn-emergency-cancel" class="emergency-cancel hidden">取消緊急朗讀</button>
+    </div>
+
+    <div id="taigi-banner" class="taigi-banner" aria-live="polite">
+      <span class="taigi-banner-icon">👵</span>
+      <span>點圖就會講台語</span>
     </div>
 
     <!-- Sentence strip -->
@@ -1028,6 +1417,10 @@ body.child-mode .core-btn {
       </div>
       <div class="message-actions">
         <button id="btn-speak" class="action-btn speak-btn" aria-label="朗讀">🔊 朗讀</button>
+        <button id="btn-stop" class="action-btn secondary" aria-label="停止朗讀">停止</button>
+        <button id="btn-bilingual" class="action-btn bilingual-btn" aria-label="切換雙語朗讀" aria-pressed="true">🗣️ 雙語：開</button>
+        <button id="btn-undo" class="action-btn undo-btn" aria-label="復原刪除" disabled>復原</button>
+        <button id="btn-backspace" class="action-btn backspace-btn" aria-label="退格，刪除最後一個詞">退格</button>
         <button id="btn-clear" class="action-btn clear-btn" aria-label="清除">✕</button>
       </div>
     </div>
@@ -1039,11 +1432,16 @@ body.child-mode .core-btn {
       <!-- Generated by JS -->
     </nav>
 
-    <!-- Phrases Grid -->
+    <!-- Search and Phrases Grid -->
+    <div class="phrase-search" role="search">
+      <input id="phrase-search-input" type="search" placeholder="搜尋語句，例如：水、爸爸、痛" autocomplete="off">
+      <button id="phrase-search-clear" type="button" aria-label="清除搜尋">清除</button>
+    </div>
     <main class="phrases-area" id="phrases-area">
+      <div id="view-title" class="view-title" aria-live="polite"></div>
       <div class="phrases-grid" id="phrases-grid" role="tabpanel"></div>
       <div id="type-panel" class="type-panel hidden">
-        <p class="type-hint">打你想說的話，再按朗讀</p>
+        <p class="type-hint">打中文即可。會用目前語言翻譯後朗讀（中文模式不翻譯）。</p>
         <textarea id="type-text" rows="3" placeholder="在這裡打字…" autocomplete="off"></textarea>
         <div class="type-actions">
           <button id="btn-type-speak" class="action-btn speak-btn">🔊 朗讀</button>
@@ -1060,10 +1458,17 @@ body.child-mode .core-btn {
       </div>
       <div class="panel-content">
         <div class="pin-section" id="pin-section">
-          <p>請輸入 PIN 碼進入管理（預設 0000）</p>
+          <p>請輸入照顧者 PIN 碼進入管理</p>
           <input type="password" id="pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="輸入 PIN">
           <button id="btn-pin-submit" class="action-btn">確認</button>
           <p id="pin-error" class="error hidden">PIN 碼錯誤</p>
+        </div>
+        <div class="pin-section hidden" id="first-pin-section">
+          <p>首次使用請先設定新的照顧者 PIN（4–6 位數字）。請不要使用生日或連續數字。</p>
+          <input type="password" id="first-pin-new" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="設定新 PIN">
+          <input type="password" id="first-pin-confirm" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="再次輸入新 PIN">
+          <button id="btn-save-first-pin" class="action-btn">設定 PIN 並進入</button>
+          <p id="first-pin-error" class="error hidden">請輸入相同的 4–6 位數字 PIN</p>
         </div>
 
         <div id="caregiver-tools" class="hidden">
@@ -1090,6 +1495,18 @@ body.child-mode .core-btn {
           </div>
 
           <div class="tool-section">
+            <h3>真人錄音</h3>
+            <p class="taigi-recorder-note">可替任一語句卡錄製真人聲音，包含自訂語句；錄音只保存在這台裝置，不會上傳伺服器。</p>
+            <div id="phrase-recorder-list"></div>
+          </div>
+
+          <div class="tool-section">
+            <h3>台語真人錄音</h3>
+            <p class="taigi-recorder-note">請用長輩熟悉的家人聲音錄下常用句。台語看圖模式會優先播放錄音；沒有錄音時，才使用手機提供的台語語音。</p>
+            <div id="taigi-recorder-list"></div>
+          </div>
+
+          <div class="tool-section">
             <h3>其他</h3>
             <button id="btn-change-pin" class="action-btn secondary">更改 PIN</button>
             <button id="btn-export" class="action-btn secondary">匯出資料</button>
@@ -1111,6 +1528,16 @@ body.child-mode .core-btn {
       <ul class="menu-list">
         <li><button id="menu-mode-adult" class="menu-item">👨‍⚕️ 切換成人模式</button></li>
         <li><button id="menu-mode-child" class="menu-item">🧒 切換兒童模式</button></li>
+        <li><button id="menu-mode-taigi" class="menu-item">🗣️ 台語看圖模式</button></li>
+        <li><button id="menu-mode-text" class="menu-item">純文字模式</button></li>
+        <li><button id="menu-caregiver" class="menu-item">⚙️ 照顧者設定</button></li>
+        <li><button id="menu-lang" class="menu-item">🌐 語言：中文</button></li>
+        <li><button id="menu-lang-en" class="menu-item">🇬🇧 English</button></li>
+        <li><button id="menu-lang-ja" class="menu-item">🇯🇵 日本語</button></li>
+        <li><button id="menu-lang-ko" class="menu-item">🇰🇷 한국어</button></li>
+        <li><button id="menu-lang-id" class="menu-item">🇮🇩 Bahasa Indonesia</button></li>
+        <li><button id="menu-lang-vi" class="menu-item">🇻🇳 Tiếng Việt</button></li>
+        <li><button id="menu-lang-zh" class="menu-item">🇹🇼 中文</button></li>
         <li><button id="menu-home" class="menu-item">🏠 回到主畫面</button></li>
         <li><button id="menu-recent" class="menu-item">🕒 最近使用</button></li>
         <li><button id="menu-favorites" class="menu-item">⭐ 我的最愛</button></li>
@@ -1119,6 +1546,20 @@ body.child-mode .core-btn {
         <li><button id="menu-about" class="menu-item">ℹ️ 關於</button></li>
       </ul>
       <div class="menu-add-section">
+        <h3>朗讀設定</h3>
+        <label for="menu-voice-rate">語速：<span id="menu-rate-value">1.0</span></label>
+        <input type="range" id="menu-voice-rate" min="0.6" max="1.4" step="0.1" value="1.0">
+        <label for="menu-voice-volume">音量：<span id="menu-volume-value">1.0</span></label>
+        <input type="range" id="menu-voice-volume" min="0.3" max="1.0" step="0.1" value="1.0">
+        <label for="menu-voice-gender">聲音：</label>
+        <select id="menu-voice-gender" class="menu-select">
+          <option value="default">系統預設</option>
+          <option value="male">男聲</option>
+          <option value="female">女聲</option>
+        </select>
+        <button id="btn-voice-preview" class="action-btn secondary">試聽目前聲音</button>
+        <p id="voice-notice" class="menu-hint voice-notice" role="status" aria-live="polite"></p>
+        <button id="btn-menu-stop" class="action-btn secondary">停止目前朗讀</button>
         <h3>新增我的需求</h3>
         <p class="menu-hint">新增後會出現在「自訂」分類</p>
         <input type="text" id="user-need-text" placeholder="例如：請幫我擦藥" autocomplete="off">
@@ -1139,8 +1580,9 @@ body.child-mode .core-btn {
         <ol>
           <li>點分類（身體感覺、飲食、情緒…）</li>
           <li>再點語句，手機就會朗讀</li>
-          <li>也可在上方輸入框自己打字後按「朗讀」</li>
-          <li>緊急時按紅色「緊急求助」</li>
+          <li>可在左側選單的「打字朗讀」輸入文字，再按「朗讀這句」</li>
+          <li>句子列中的每個文字按鈕都可以點擊刪除；也可按「退格」刪除最後一個詞，誤刪或按清除後可按「復原」</li>
+          <li>緊急時按紅色「緊急求助」，畫面會顯示狀態並提供取消朗讀</li>
         </ol>
         <h3>新增自己的句子</h3>
         <ol>
@@ -1152,14 +1594,14 @@ body.child-mode .core-btn {
         </ol>
         <h3>切換成人／兒童</h3>
         <ol>
-          <li>點右上角「🧒 兒童」或「👨‍⚕️ 成人」</li>
-          <li>也可在選單裡切換</li>
+          <li>搜尋欄在主畫面的分類下方，可搜尋目前模式的語句</li>
+          <li>左側選單可開啟收藏、最近使用與成人／兒童、台語、純文字模式切換</li>
           <li>兩種模式的自訂語句會分開保存</li>
         </ol>
         <h3>給照顧者</h3>
         <ol>
-          <li>點右上角 ⚙️</li>
-          <li>輸入 PIN（預設 0000）</li>
+          <li>點右上角齒輪「照顧者」</li>
+          <li>第一次使用會先設定自己的 PIN；之後輸入 PIN 才能管理內容</li>
           <li>可新增、刪除語句，也可調整語速音量</li>
         </ol>
       </div>
@@ -1178,11 +1620,22 @@ body.child-mode .core-btn {
       </div>
     </div>
 
+    <div id="about-panel" class="help-panel hidden">
+      <div class="panel-header">
+        <h2>關於輔助溝通 AAC</h2>
+        <button id="btn-close-about" class="icon-btn">✕</button>
+      </div>
+      <div class="panel-content help-content">
+        <h3>這是一個離線優先的溝通板</h3>
+        <p>可用圖卡、核心詞、句子列與文字朗讀協助表達。句子列中的每個詞都是獨立按鈕，可以刪除、退格或復原；右上角星號可收藏常用語句。</p>
+        <p>支援成人、兒童、台語看圖與純文字模式，也包含搜尋、緊急狀態回饋、照顧者管理和台語錄音。</p>
+        <p class="menu-hint">提示：台語真人錄音與照顧者設定會保存在目前裝置上。</p>
+      </div>
+    </div>
+
     <!-- Overlay -->
     <div id="overlay" class="overlay hidden"></div>
   </div>
-
-  <script src="app.js"></script>
 
 <script>
 
@@ -1249,7 +1702,10 @@ body.child-mode .core-btn {
         { id: 'b32', text: '我腹瀉', icon: '💦' },
         { id: 'b33', text: '我肚子脹', icon: '🎈' },
         { id: 'b34', text: '我耳朵不舒服', icon: '👂' },
-        { id: 'b35', text: '我鼻子不通', icon: '👃' }
+        { id: 'b35', text: '我鼻子不通', icon: '👃' },
+        { id: 'b36', text: '我胸口痛', icon: '💔' },
+        { id: 'b37', text: '我背痛', icon: '🔙' },
+        { id: 'b38', text: '我越來越痛', icon: '📈' }
       ]
     },
     {
@@ -1266,7 +1722,10 @@ body.child-mode .core-btn {
         { id: 'f7', text: '我吃不下', icon: '😕' },
         { id: 'f8', text: '請幫我餵', icon: '🥄' },
         { id: 'f9', text: '我噎到了', icon: '😲' },
-        { id: 'f10', text: '我口渴', icon: '🥤' }
+        { id: 'f10', text: '我口渴', icon: '🥤' },
+        { id: 'f11', text: '水', icon: '💧' },
+        { id: 'f12', text: '飯', icon: '🍚' },
+        { id: 'f13', text: '牛奶', icon: '🥛' }
       ]
     },
     {
@@ -1369,6 +1828,80 @@ body.child-mode .core-btn {
       ]
     },
     {
+      id: 'medical',
+      name: '醫療照護',
+      icon: '🩺',
+      phrases: [
+        { id: 'v1', text: '我要吃藥', icon: '💊' },
+        { id: 'v2', text: '請幫我量血壓', icon: '🩸' },
+        { id: 'v3', text: '請幫我量體溫', icon: '🌡️' },
+        { id: 'v4', text: '我要看醫師', icon: '🧑‍⚕️' },
+        { id: 'v5', text: '請幫我換藥', icon: '🩹' },
+        { id: 'v6', text: '請幫我打針', icon: '💉' },
+        { id: 'v7', text: '藥很苦，我不想吃', icon: '😣' },
+        { id: 'v8', text: '我對這個藥過敏', icon: '⚠️' },
+        { id: 'v9', text: '請告訴我發生什麼事', icon: '❓' },
+        { id: 'v10', text: '我需要休息一下', icon: '🛌' }
+      ]
+    },
+    {
+      id: 'family',
+      name: '家人',
+      icon: '👪',
+      phrases: [
+        { id: 'fa1', text: '爸爸', icon: '👨' },
+        { id: 'fa2', text: '媽媽', icon: '👩' },
+        { id: 'fa3', text: '兒子', icon: '👦' },
+        { id: 'fa4', text: '女兒', icon: '👧' },
+        { id: 'fa5', text: '阿公', icon: '👴' },
+        { id: 'fa6', text: '阿嬤', icon: '👵' },
+        { id: 'fa7', text: '我想見家人', icon: '❤️' },
+        { id: 'fa8', text: '請叫家人來', icon: '📞' }
+      ]
+    },
+    {
+      id: 'questions',
+      name: '疑問回答',
+      icon: '❓',
+      phrases: [
+        { id: 'q1', text: '誰？', icon: '❓' },
+        { id: 'q2', text: '什麼？', icon: '❓' },
+        { id: 'q3', text: '在哪裡？', icon: '📍' },
+        { id: 'q4', text: '為什麼？', icon: '❓' },
+        { id: 'q5', text: '是', icon: '✅' },
+        { id: 'q6', text: '不是', icon: '❌' },
+        { id: 'q7', text: '停止', icon: '🛑' },
+        { id: 'q8', text: '我不知道', icon: '🤷' }
+      ]
+    },
+    {
+      id: 'time',
+      name: '時間',
+      icon: '🕒',
+      phrases: [
+        { id: 'tm1', text: '今天', icon: '📅' },
+        { id: 'tm2', text: '明天', icon: '➡️' },
+        { id: 'tm3', text: '昨天', icon: '⬅️' },
+        { id: 'tm4', text: '什麼時候？', icon: '🕒' },
+        { id: 'tm5', text: '等一下', icon: '✋' },
+        { id: 'tm6', text: '現在', icon: '⏱️' },
+        { id: 'tm7', text: '很快', icon: '⚡' }
+      ]
+    },
+    {
+      id: 'pain',
+      name: '疼痛程度',
+      icon: '📊',
+      phrases: [
+        { id: 'pa1', text: '不痛', icon: '0️⃣' },
+        { id: 'pa2', text: '一點痛', icon: '1️⃣' },
+        { id: 'pa3', text: '中等痛', icon: '5️⃣' },
+        { id: 'pa4', text: '非常痛', icon: '🔟' },
+        { id: 'pa5', text: '越來越痛', icon: '📈' },
+        { id: 'pa6', text: '痛到受不了', icon: '😭' }
+      ]
+    },
+    {
       id: 'custom',
       name: '自訂',
       icon: '✏️',
@@ -1417,7 +1950,8 @@ body.child-mode .core-btn {
         { id: 'cf4', text: '不要吃', icon: '🚫' },
         { id: 'cf5', text: '想吃點心', icon: '🍪' },
         { id: 'cf6', text: '想喝牛奶', icon: '🥛' },
-        { id: 'cf7', text: '我想吃水果', icon: '🍓' }
+        { id: 'cf7', text: '我想吃水果', icon: '🍓' },
+        { id: 'cf8', text: '水', icon: '💧' }
       ]
     },
     {
@@ -1457,23 +1991,433 @@ body.child-mode .core-btn {
         { id: 'cw8', text: '請陪我', icon: '🤝' }
       ]
     },
+    {
+      id: 'school', name: '學校活動', icon: '🎒',
+      phrases: [
+        { id: 'cs1', text: '我要上課', icon: '📚' },
+        { id: 'cs2', text: '我想休息', icon: '🛋️' },
+        { id: 'cs3', text: '請幫我拿書包', icon: '🎒' },
+        { id: 'cs4', text: '我想喝水', icon: '💧' },
+        { id: 'cs5', text: '我想去廁所', icon: '🚽' },
+        { id: 'cs6', text: '我不會做，請教我', icon: '🙋' },
+        { id: 'cs7', text: '請小聲一點', icon: '🤫' },
+        { id: 'cs8', text: '我想回家', icon: '🏠' }
+      ]
+    },
+    {
+      id: 'family', name: '家人', icon: '👪',
+      phrases: [
+        { id: 'cfa1', text: '爸爸', icon: '👨' },
+        { id: 'cfa2', text: '媽媽', icon: '👩' },
+        { id: 'cfa3', text: '哥哥', icon: '👦' },
+        { id: 'cfa4', text: '姐姐', icon: '👧' },
+        { id: 'cfa5', text: '阿公', icon: '👴' },
+        { id: 'cfa6', text: '阿嬤', icon: '👵' },
+        { id: 'cfa7', text: '我想找家人', icon: '❤️' }
+      ]
+    },
+    {
+      id: 'questions', name: '疑問回答', icon: '❓',
+      phrases: [
+        { id: 'cq1', text: '誰？', icon: '❓' },
+        { id: 'cq2', text: '什麼？', icon: '❓' },
+        { id: 'cq3', text: '在哪裡？', icon: '📍' },
+        { id: 'cq4', text: '是', icon: '✅' },
+        { id: 'cq5', text: '不是', icon: '❌' },
+        { id: 'cq6', text: '停止', icon: '🛑' }
+      ]
+    },
+    {
+      id: 'time', name: '時間', icon: '🕒',
+      phrases: [
+        { id: 'ctm1', text: '今天', icon: '📅' },
+        { id: 'ctm2', text: '明天', icon: '➡️' },
+        { id: 'ctm3', text: '什麼時候？', icon: '🕒' },
+        { id: 'ctm4', text: '等一下', icon: '✋' },
+        { id: 'ctm5', text: '現在', icon: '⏱️' }
+      ]
+    },
+    {
+      id: 'pain', name: '疼痛程度', icon: '📊',
+      phrases: [
+        { id: 'cpa1', text: '不痛', icon: '0️⃣' },
+        { id: 'cpa2', text: '一點痛', icon: '1️⃣' },
+        { id: 'cpa3', text: '很痛', icon: '🔟' },
+        { id: 'cpa4', text: '越來越痛', icon: '📈' }
+      ]
+    },
     { id: 'custom', name: '自訂', icon: '✏️', phrases: [] },
     { id: 'type', name: '打字', icon: '⌨️', phrases: [] }
   ];
 
-  // ===== State =====
+  // Elder-friendly Taiwanese picture board. Text is for caregivers; the elder sees icons.
+  const TAIGI_CATEGORIES = [
+    {
+      id: 'tg-emergency', name: '緊急', icon: '🚨',
+      phrases: [
+        { id: 'tg-e1', text: '救命，請來幫我', taigi: '救命，請來幫我', icon: '🆘' },
+        { id: 'tg-e2', text: '我足艱苦', taigi: '我足艱苦', icon: '😣' },
+        { id: 'tg-e3', text: '請叫醫生', taigi: '請叫醫生', icon: '🩺' },
+        { id: 'tg-e4', text: '我喘袂過氣', taigi: '我喘袂過氣', icon: '😮‍💨' }
+      ]
+    },
+    {
+      id: 'tg-basic', name: '日常', icon: '👋',
+      phrases: [
+        { id: 'tg-b1', text: '你好', taigi: '你好', icon: '👋' },
+        { id: 'tg-b2', text: '好', taigi: '好', icon: '👍' },
+        { id: 'tg-b3', text: '毋好', taigi: '毋好', icon: '👎' },
+        { id: 'tg-b4', text: '多謝', taigi: '多謝', icon: '🙏' },
+        { id: 'tg-b5', text: '等一下', taigi: '等一下', icon: '✋' },
+        { id: 'tg-b6', text: '閣講一擺', taigi: '閣講一擺', icon: '🔁' },
+        { id: 'tg-b7', text: '我聽無', taigi: '我聽無', icon: '❓' },
+        { id: 'tg-b8', text: '我欲轉去厝', taigi: '我欲轉去厝', icon: '🏠' }
+      ]
+    },
+    {
+      id: 'tg-food', name: '食物飲料', icon: '🍚',
+      phrases: [
+        { id: 'tg-f1', text: '我欲飲水', taigi: '我欲飲水', icon: '💧' },
+        { id: 'tg-f2', text: '我腹肚枵', taigi: '我腹肚枵', icon: '😋' },
+        { id: 'tg-f3', text: '我欲食飯', taigi: '我欲食飯', icon: '🍚' },
+        { id: 'tg-f4', text: '我毋欲食', taigi: '我毋欲食', icon: '🚫' },
+        { id: 'tg-f5', text: '我欲飲茶', taigi: '我欲飲茶', icon: '🍵' },
+        { id: 'tg-f6', text: '我欲食藥', taigi: '我欲食藥', icon: '💊' }
+      ]
+    },
+    {
+      id: 'tg-body', name: '身體不適', icon: '😣',
+      phrases: [
+        { id: 'tg-d1', text: '我頭殼疼', taigi: '我頭殼疼', icon: '🤕' },
+        { id: 'tg-d2', text: '我腹肚疼', taigi: '我腹肚疼', icon: '🤢' },
+        { id: 'tg-d3', text: '我足疼', taigi: '我足疼', icon: '💢' },
+        { id: 'tg-d4', text: '我真喘', taigi: '我真喘', icon: '😮‍💨' },
+        { id: 'tg-d5', text: '我寒', taigi: '我寒', icon: '🥶' },
+        { id: 'tg-d6', text: '我熱', taigi: '我熱', icon: '🥵' },
+        { id: 'tg-d7', text: '我欲睏', taigi: '我欲睏', icon: '😴' },
+        { id: 'tg-d8', text: '我欲休息', taigi: '我欲休息', icon: '🛌' }
+      ]
+    },
+    {
+      id: 'tg-toilet', name: '廁所清潔', icon: '🚽',
+      phrases: [
+        { id: 'tg-t1', text: '我欲去廁所', taigi: '我欲去廁所', icon: '🚽' },
+        { id: 'tg-t2', text: '我尿急', taigi: '我尿急', icon: '💧' },
+        { id: 'tg-t3', text: '我欲大便', taigi: '我欲大便', icon: '💩' },
+        { id: 'tg-t4', text: '請幫我洗身軀', taigi: '請幫我洗身軀', icon: '🛁' },
+        { id: 'tg-t5', text: '請幫我換衫', taigi: '請幫我換衫', icon: '👕' }
+      ]
+    },
+    {
+      id: 'tg-help', name: '需要幫忙', icon: '🙋',
+      phrases: [
+        { id: 'tg-h1', text: '請來幫我', taigi: '請來幫我', icon: '🙋' },
+        { id: 'tg-h2', text: '請叫家人來', taigi: '請叫家人來', icon: '👨‍👩‍👧' },
+        { id: 'tg-h3', text: '請慢慢講', taigi: '請慢慢講', icon: '🐢' },
+        { id: 'tg-h4', text: '請開燈', taigi: '請開燈', icon: '💡' },
+        { id: 'tg-h5', text: '請關燈', taigi: '請關燈', icon: '🌑' },
+        { id: 'tg-h6', text: '我欲出去', taigi: '我欲出去', icon: '🚪' }
+      ]
+    },
+    {
+      id: 'tg-position', name: '姿勢移動', icon: '🛏️',
+      phrases: [
+        { id: 'tg-p1', text: '我欲坐起來', taigi: '我欲坐起來', icon: '🪑' },
+        { id: 'tg-p2', text: '我欲躺落來', taigi: '我欲躺落來', icon: '🛌' },
+        { id: 'tg-p3', text: '請幫我翻身', taigi: '請幫我翻身', icon: '🔄' },
+        { id: 'tg-p4', text: '我欲換位', taigi: '我欲換位', icon: '↔️' }
+      ]
+    },
+    {
+      id: 'tg-feeling', name: '心情', icon: '❤️',
+      phrases: [
+        { id: 'tg-m1', text: '我驚', taigi: '我驚', icon: '😨' },
+        { id: 'tg-m2', text: '我歡喜', taigi: '我歡喜', icon: '😊' },
+        { id: 'tg-m3', text: '我足艱苦', taigi: '我足艱苦', icon: '😢' },
+        { id: 'tg-m4', text: '我想厝內的人', taigi: '我想厝內的人', icon: '🏠' },
+        { id: 'tg-m5', text: '我愛你', taigi: '我愛你', icon: '❤️' }
+      ]
+    },
+    { id: 'custom', name: '自訂', icon: '✏️', phrases: [] }
+  ];
+
+  // Recordings supplied by the caregiver are bundled as the site's default Taiwanese voices.
+  const DEFAULT_TAIGI_AUDIO_IDS = new Set(["tg-b1", "tg-b2", "tg-b3", "tg-b4", "tg-b5", "tg-b6", "tg-b7", "tg-b8", "tg-d1", "tg-d2", "tg-d3", "tg-d4", "tg-d5", "tg-d6", "tg-d7", "tg-d8", "tg-e1", "tg-e2", "tg-e3", "tg-e4", "tg-f1", "tg-f2", "tg-f3", "tg-f4", "tg-f5", "tg-f6", "tg-h1", "tg-h2", "tg-h3", "tg-h4", "tg-h5", "tg-h6", "tg-m1", "tg-m2", "tg-m3", "tg-m4", "tg-m5", "tg-p1", "tg-p2", "tg-p3", "tg-t1", "tg-t2", "tg-t3", "tg-t4", "tg-t5"]);
+
+  // Language translations for phrases (fallback to Chinese if missing)
+  const LANG_PHRASES = {
+    e1: { en: 'I feel very unwell', ja: 'とても具合が悪いです', ko: '몸이 많이 안 좋아요' },
+    e2: { en: 'Please call the nurse right now', ja: '今すぐ看護師を呼んでください', ko: '지금 바로 간호사를 불러 주세요' },
+    e3: { en: 'I have trouble breathing', ja: '息が苦しいです', ko: '숨쉬기가 힘들어요' },
+    e4: { en: 'Help me', ja: '助けてください', ko: '도와주세요' },
+    e5: { en: 'My chest hurts a lot', ja: '胸がとても痛いです', ko: '가슴이 많이 아파요' },
+    e6: { en: 'I feel like I am going to faint', ja: '意識が遠くなりそうです', ko: '정신을 잃을 것 같아요' },
+    b1: { en: 'I have a headache', ja: '頭が痛いです', ko: '머리가 아파요' },
+    b2: { en: 'I have a stomachache', ja: 'お腹が痛いです', ko: '배가 아파요' },
+    b3: { en: 'I am short of breath', ja: '息が切れます', ko: '숨이 차요' },
+    b4: { en: 'I am cold', ja: '寒いです', ko: '추워요' },
+    b5: { en: 'I am hot', ja: '暑いです', ko: '더워요' },
+    b6: { en: 'I feel nauseous', ja: '吐きそうです', ko: '토할 것 같아요' },
+    b7: { en: 'I am in a lot of pain', ja: 'とても痛いです', ko: '많이 아파요' },
+    b8: { en: 'I have no strength in my body', ja: '全身に力がないです', ko: '온몸에 힘이 없어요' },
+    b9: { en: 'My mouth is dry', ja: '口が乾いています', ko: '입이 말라요' },
+    b10: { en: 'My eyes feel uncomfortable', ja: '目が不快です', ko: '눈이 불편해요' },
+    b11: { en: 'I feel dizzy', ja: 'めまいがします', ko: '어지러워요' },
+    b12: { en: 'My chest feels tight', ja: '胸が苦しいです', ko: '가슴이 답답해요' },
+    b13: { en: 'I have palpitations', ja: '動悸がします', ko: '심장이 두근거려요' },
+    b14: { en: 'I have a fever', ja: '熱があります', ko: '열이 나요' },
+    b15: { en: 'I am cold and shivering', ja: '寒くて震えています', ko: '춥고 떨려요' },
+    b16: { en: 'My skin is itchy', ja: '皮膚がかゆいです', ko: '피부가 가려워요' },
+    b17: { en: 'My wound hurts', ja: '傷が痛いです', ko: '상처가 아파요' },
+    b18: { en: 'My lower back hurts', ja: '腰が痛いです', ko: '허리가 아파요' },
+    b19: { en: 'My foot hurts', ja: '足が痛いです', ko: '발이 아파요' },
+    b20: { en: 'My hand is numb', ja: '手がしびれています', ko: '손이 저려요' },
+    b21: { en: 'My foot is numb', ja: '足がしびれています', ko: '발이 저려요' },
+    b22: { en: 'I have a cramp', ja: '足がつっています', ko: '쥐가 났어요' },
+    b23: { en: 'My throat hurts', ja: '喉が痛いです', ko: '목이 아파요' },
+    b24: { en: 'I am coughing', ja: '咳が出ます', ko: '기침이 나요' },
+    b25: { en: 'I have a lot of phlegm', ja: '痰が多いです', ko: '가래가 많아요' },
+    b26: { en: 'Please suction my phlegm', ja: '痰を吸引してください', ko: '가래를 뽑아 주세요' },
+    b27: { en: 'My breathing is difficult', ja: '息がしにくいです', ko: '숨이 잘 안 쉬어져요' },
+    b28: { en: 'I cannot sleep', ja: '眠れません', ko: '잠이 안 와요' },
+    b29: { en: 'I am very sleepy', ja: 'とても眠いです', ko: '너무 졸려요' },
+    b30: { en: 'I need to urinate urgently', ja: 'トイレが急です', ko: '소변이 급해요' },
+    b31: { en: 'I am constipated', ja: '便秘しています', ko: '변비가 있어요' },
+    b32: { en: 'I have diarrhea', ja: '下痢しています', ko: '설사를 해요' },
+    b33: { en: 'My stomach feels bloated', ja: 'お腹が張っています', ko: '배가 불러요' },
+    b34: { en: 'My ear feels uncomfortable', ja: '耳が不快です', ko: '귀가 불편해요' },
+    b35: { en: 'My nose is blocked', ja: '鼻が詰まっています', ko: '코가 막혀요' },
+    f1: { en: 'I want water', ja: '水が欲しいです', ko: '물 주세요' },
+    f2: { en: 'I am hungry', ja: 'お腹が空きました', ko: '배고파요' },
+    f3: { en: 'I want to eat', ja: 'ご飯が欲しいです', ko: '밥 주세요' },
+    f4: { en: 'I do not want to eat', ja: '食べたくありません', ko: '먹기 싫어요' },
+    f5: { en: 'I want something hot to drink', ja: '温かい飲み物が欲しいです', ko: '따뜻한 것 주세요' },
+    f6: { en: 'I want something cold to drink', ja: '冷たい飲み物が欲しいです', ko: '차가운 것 주세요' },
+    f7: { en: 'I cannot eat', ja: '食べられません', ko: '못 먹겠어요' },
+    f8: { en: 'Please feed me', ja: '食べさせてください', ko: '먹여 주세요' },
+    f9: { en: 'I am choking', ja: 'むせています', ko: '목이 막혀요' },
+    f10: { en: 'I am thirsty', ja: '喉が渇いています', ko: '목이 말라요' },
+    t1: { en: 'I need to go to the toilet', ja: 'トイレに行きたいです', ko: '화장실에 가고 싶어요' },
+    t2: { en: 'I wet myself', ja: '尿が漏れました', ko: '소변을 실수했어요' },
+    t3: { en: 'Please wipe me', ja: '拭いてください', ko: '닦아 주세요' },
+    t4: { en: 'I want to take a bath', ja: 'お風呂に入りたいです', ko: '목욕하고 싶어요' },
+    t5: { en: 'Please help me change clothes', ja: '着替えを手伝ってください', ko: '옷 갈아입는 것 도와주세요' },
+    t6: { en: 'I have had a bowel movement', ja: '便が出ました', ko: '대변을 봤어요' },
+    t7: { en: 'Please wipe my face', ja: '顔を拭いてください', ko: '얼굴 닦아 주세요' },
+    t8: { en: 'I want to brush my teeth', ja: '歯を磨きたいです', ko: '양치하고 싶어요' },
+    p1: { en: 'Please help me turn over', ja: '体の向きを変えてください', ko: '자세를 바꿔 주세요' },
+    p2: { en: 'I want to sit up', ja: '起き上がりたいです', ko: '앉고 싶어요' },
+    p3: { en: 'I have been lying down too long', ja: '長く横になっています', ko: '너무 오래 누워 있어요' },
+    p4: { en: 'Please help me get up', ja: '起こしてください', ko: '일으켜 주세요' },
+    p5: { en: 'I want to lie down', ja: '横になりたいです', ko: '눕고 싶어요' },
+    p6: { en: 'Please raise the head of the bed', ja: 'ベッドの頭を上げてください', ko: '침대 머리를 올려 주세요' },
+    p7: { en: 'Please lower the head of the bed', ja: 'ベッドの頭を下げてください', ko: '침대 머리를 내려 주세요' },
+    p8: { en: 'I want to change position', ja: '姿勢を変えたいです', ko: '자세를 바꾸고 싶어요' },
+    m1: { en: 'I am in a lot of pain', ja: 'とても痛いです', ko: '많이 아파요' },
+    m2: { en: 'I am very scared', ja: 'とても怖いです', ko: '많이 무서워요' },
+    m3: { en: 'I am very tired', ja: 'とても疲れた', ko: '너무 피곤해요' },
+    m4: { en: 'I am happy', ja: '嬉しいです', ko: '행복해요' },
+    m5: { en: 'Thank you', ja: 'ありがとうございます', ko: '감사합니다' },
+    m6: { en: 'I am sad', ja: '悲しいです', ko: '슬퍼요' },
+    m7: { en: 'I am angry', ja: '怒っています', ko: '화나요' },
+    m8: { en: 'I am fine', ja: '大丈夫です', ko: '괜찮아요' },
+    m9: { en: 'I feel lonely', ja: '寂しいです', ko: '외로워요' },
+    m10: { en: 'I miss my family', ja: '家族に会いたいです', ko: '가족이 보고 싶어요' },
+    m11: { en: 'I feel anxious', ja: '不安です', ko: '불안해요' },
+    m12: { en: 'I feel uneasy', ja: '落ち着かないです', ko: '마음이 불안해요' },
+    m13: { en: 'I am nervous', ja: '緊張しています', ko: '긴장돼요' },
+    m14: { en: 'I feel calm', ja: '落ち着いています', ko: '마음이 평온해요' },
+    m15: { en: 'I am bored', ja: '退屈です', ko: '심심해요' },
+    m16: { en: 'I am disappointed', ja: 'がっかりしています', ko: '실망했어요' },
+    m17: { en: 'I am touched', ja: '感動しています', ko: '감동했어요' },
+    m18: { en: 'I am sorry', ja: '申し訳ないです', ko: '미안해요' },
+    m19: { en: 'I apologize', ja: 'ごめんなさい', ko: '죄송합니다' },
+    m20: { en: 'Please do not leave', ja: '行かないでください', ko: '가지 마세요' },
+    m21: { en: 'I want to cry', ja: '泣きたいです', ko: '울고 싶어요' },
+    m22: { en: 'I want to talk', ja: '話したいです', ko: '말하고 싶어요' },
+    m23: { en: 'Please stay with me a while', ja: '少し一緒にいてください', ko: '잠깐 같이 있어 주세요' },
+    m24: { en: 'I need quiet', ja: '静かにしてほしいです', ko: '조용히 하고 싶어요' },
+    m25: { en: 'I feel ignored', ja: '無視されている気がします', ko: '무시당한 것 같아요' },
+    m26: { en: 'I love you', ja: '愛しています', ko: '사랑해요' },
+    m27: { en: 'I want to see the doctor', ja: '医師に会いたいです', ko: '의사를 만나고 싶어요' },
+    m28: { en: 'I am in a bad mood today', ja: '今日は気分が悪いです', ko: '오늘 기분이 안 좋아요' },
+    h1: { en: 'Please help me', ja: '手伝ってください', ko: '도와주세요' },
+    h2: { en: 'Please wait a moment', ja: '少し待ってください', ko: '잠시만 기다려 주세요' },
+    h3: { en: 'Please say it again', ja: 'もう一度言ってください', ko: '다시 말해 주세요' },
+    h4: { en: 'I do not understand', ja: 'わかりません', ko: '이해가 안 돼요' },
+    h5: { en: 'Please get the remote control', ja: 'リモコンを取ってください', ko: '리모컨 가져다 주세요' },
+    h6: { en: 'Please turn on the light', ja: '電気をつけてください', ko: '불 켜 주세요' },
+    h7: { en: 'Please turn off the light', ja: '電気を消してください', ko: '불 꺼 주세요' },
+    h8: { en: 'Please get something for me', ja: '物を取ってください', ko: '물건 가져다 주세요' },
+    h9: { en: 'I want to know the time', ja: '時間を知りたいです', ko: '몇 시인지 알고 싶어요' },
+    h10: { en: 'Please help me make a phone call', ja: '電話をかけてください', ko: '전화 거는 것 도와주세요' },
+    s1: { en: 'Hello', ja: 'こんにちは', ko: '안녕하세요' },
+    s2: { en: 'Good morning', ja: 'おはようございます', ko: '좋은 아침이에요' },
+    s3: { en: 'Good night', ja: 'おやすみなさい', ko: '잘 자요' },
+    s4: { en: 'Goodbye', ja: 'さようなら', ko: '안녕히 가세요' },
+    s5: { en: 'I want to rest', ja: '休みたいです', ko: '쉬고 싶어요' },
+    s6: { en: 'I want to look outside', ja: '外を見たいです', ko: '밖을 보고 싶어요' },
+    s7: { en: 'I want to listen to music', ja: '音楽を聴きたいです', ko: '음악 듣고 싶어요' },
+    s8: { en: 'I want to watch TV', ja: 'テレビを見たいです', ko: 'TV 보고 싶어요' },
+    s9: { en: 'Please talk to me', ja: '話しかけてください', ko: '말 걸어 주세요' },
+    s10: { en: 'I love you', ja: '愛しています', ko: '사랑해요' },
+    v1: { en: 'I need to take my medicine', ja: '薬を飲みたいです', ko: '약을 먹어야 해요' },
+    v2: { en: 'Please check my blood pressure', ja: '血圧を測ってください', ko: '혈압을 재 주세요' },
+    v3: { en: 'Please take my temperature', ja: '体温を測ってください', ko: '체온을 재 주세요' },
+    v4: { en: 'I want to see the doctor', ja: '医師に診てもらいたいです', ko: '의사에게 진료받고 싶어요' },
+    v5: { en: 'Please change my dressing', ja: '包帯を替えてください', ko: '붕대를 갈아 주세요' },
+    v6: { en: 'I need an injection', ja: '注射をしてください', ko: '주사를 맞아야 해요' },
+    v7: { en: 'The medicine is bitter. I do not want to take it', ja: '薬が苦くて飲みたくないです', ko: '약이 써서 먹기 싫어요' },
+    v8: { en: 'I am allergic to this medicine', ja: 'この薬にアレルギーがあります', ko: '이 약에 알레르기가 있어요' },
+    v9: { en: 'Please tell me what is happening', ja: '何が起きているか教えてください', ko: '무슨 일인지 알려 주세요' },
+    v10: { en: 'I need to rest for a while', ja: '少し休みたいです', ko: '잠시 쉬고 싶어요' },
+    cs1: { en: 'I want to go to class', ja: '授業に行きたい', ko: '수업에 가고 싶어' },
+    cs2: { en: 'I want to rest', ja: '休みたい', ko: '쉬고 싶어' },
+    cs3: { en: 'Please get my school bag', ja: '通学かばんを取って', ko: '가방 가져다 줘' },
+    cs4: { en: 'I want some water', ja: '水が飲みたい', ko: '물 마시고 싶어' },
+    cs5: { en: 'I need to go to the toilet', ja: 'トイレに行きたい', ko: '화장실에 가고 싶어' },
+    cs6: { en: 'I cannot do it. Please teach me', ja: 'できないので教えて', ko: '못 하겠어. 가르쳐 줘' },
+    cs7: { en: 'Please be a little quieter', ja: 'もう少し静かにして', ko: '조금만 조용히 해 줘' },
+    cs8: { en: 'I want to go home', ja: '家に帰りたい', ko: '집에 가고 싶어' },
+    ce1: { en: 'Come help me quickly', ja: '早く助けて', ko: '빨리 도와줘' },
+    ce2: { en: 'It hurts a lot', ja: 'すごく痛い', ko: '많이 아파' },
+    ce3: { en: 'I feel very unwell', ja: 'すごく具合が悪い', ko: '많이 안 좋아' },
+    ce4: { en: 'I want Mom', ja: 'ママが欲しい', ko: '엄마 찾아' },
+    ce5: { en: 'I want Dad', ja: 'パパが欲しい', ko: '아빠 찾아' },
+    cb1: { en: 'My head hurts', ja: '頭が痛い', ko: '머리 아파' },
+    cb2: { en: 'My tummy hurts', ja: 'お腹が痛い', ko: '배 아파' },
+    cb3: { en: 'I am cold', ja: '寒い', ko: '추워' },
+    cb4: { en: 'I am hot', ja: '暑い', ko: '더워' },
+    cb5: { en: 'I feel like throwing up', ja: '吐きそう', ko: '토할 것 같아' },
+    cb6: { en: 'I am itchy', ja: 'かゆい', ko: '가려워' },
+    cb7: { en: 'I am coughing', ja: '咳が出る', ko: '기침이 나' },
+    cb8: { en: 'My throat hurts', ja: '喉が痛い', ko: '목 아파' },
+    cb9: { en: 'I am tired', ja: '疲れた', ko: '피곤해' },
+    cb10: { en: 'My wound hurts', ja: '傷が痛い', ko: '상처 아파' },
+    cf1: { en: 'I want water', ja: '水が欲しい', ko: '물 주세요' },
+    cf2: { en: 'I am hungry', ja: 'お腹が空いた', ko: '배고파' },
+    cf3: { en: 'I want to eat', ja: 'ご飯が欲しい', ko: '밥 주세요' },
+    cf4: { en: 'I do not want to eat', ja: '食べたくない', ko: '먹기 싫어' },
+    cf5: { en: 'I want a snack', ja: 'おやつが欲しい', ko: '간식 먹고 싶어' },
+    cf6: { en: 'I want milk', ja: 'ミルクが欲しい', ko: '우유 먹고 싶어' },
+    cf7: { en: 'I want fruit', ja: '果物が欲しい', ko: '과일 먹고 싶어' },
+    ct1: { en: 'I need to pee', ja: 'おしっこしたい', ko: '쉬 하고 싶어' },
+    ct2: { en: 'I need to poop', ja: 'うんちがしたい', ko: '응가 하고 싶어' },
+    ct3: { en: 'My pants are wet', ja: 'ズボンが濡れた', ko: '바지가 젖었어' },
+    ct4: { en: 'I want a bath', ja: 'お風呂に入りたい', ko: '목욕하고 싶어' },
+    ct5: { en: 'Change my clothes', ja: '着替えたい', ko: '옷 갈아입고 싶어' },
+    cm1: { en: 'I am happy', ja: '嬉しい', ko: '행복해' },
+    cm2: { en: 'I am sad', ja: '悲しい', ko: '슬퍼' },
+    cm3: { en: 'I am scared', ja: '怖い', ko: '무서워' },
+    cm4: { en: 'I am angry', ja: '怒ってる', ko: '화나' },
+    cm5: { en: 'I miss Mom', ja: 'ママに会いたい', ko: '엄마가 보고 싶어' },
+    cm6: { en: 'I miss Dad', ja: 'パパに会いたい', ko: '아빠가 보고 싶어' },
+    cm7: { en: 'I want a hug', ja: '抱きしめてほしい', ko: '안아 줘' },
+    cm8: { en: 'Thank you', ja: 'ありがとう', ko: '고마워' },
+    cm9: { en: 'I love you', ja: '愛してる', ko: '사랑해' },
+    cw1: { en: 'I want to play', ja: '遊びたい', ko: '놀고 싶어' },
+    cw2: { en: 'I want to watch cartoons', ja: 'アニメを見たい', ko: '만화 보고 싶어' },
+    cw3: { en: 'I want to sleep', ja: '寝たい', ko: '자고 싶어' },
+    cw4: { en: 'I want to go outside', ja: '外に出たい', ko: '밖에 나가고 싶어' },
+    cw5: { en: 'No', ja: 'いや', ko: '싫어' },
+    cw6: { en: 'Yes, okay', ja: 'いいよ', ko: '좋아, 괜찮아' },
+    cw7: { en: 'Again', ja: 'もう一回', ko: '한 번 더' },
+    cw8: { en: 'Please stay with me', ja: '一緒にいて', ko: '같이 있어 줘' },
+  };
+
+  const LANG_CATS = {
+    emergency: { en: 'Emergency', ja: '緊急', ko: '긴급' },
+    body: { en: 'Body', ja: '体の感覚', ko: '몸 상태' },
+    food: { en: 'Food & Drink', ja: '食事', ko: '식사' },
+    toilet: { en: 'Toilet', ja: 'トイレ', ko: '화장실' },
+    position: { en: 'Position', ja: '姿勢', ko: '자세' },
+    emotion: { en: 'Emotion', ja: '気持ち', ko: '감정' },
+    help: { en: 'Help', ja: 'お願い', ko: '도움' },
+    social: { en: 'Social', ja: 'あいさつ', ko: '인사' },
+    medical: { en: 'Medical Care', ja: '医療ケア', ko: '의료 돌봄' },
+    school: { en: 'School Activities', ja: '学校活動', ko: '학교 활동' },
+    custom: { en: 'Custom', ja: 'カスタム', ko: '사용자 지정' },
+    type: { en: 'Type', ja: '入力', ko: '입력' },
+    want: { en: 'I Want', ja: 'ほしい', ko: '원하는 것' }
+  };
+
+  const LANG_CORE = {
+    '我': { en: 'I', ja: '私', ko: '나', id: 'Saya', vi: 'Tôi' },
+    '要': { en: 'Want', ja: '欲しい', ko: '원해', id: 'Mau', vi: 'Muốn' },
+    '不': { en: 'No', ja: 'いいえ', ko: '아니', id: 'Tidak', vi: 'Không' },
+    '好': { en: 'Good', ja: 'いい', ko: '좋아', id: 'Baik', vi: 'Tốt' },
+    '痛': { en: 'Pain', ja: '痛い', ko: '아파', id: 'Sakit', vi: 'Đau' },
+    '幫我': { en: 'Help me', ja: '手伝って', ko: '도와줘', id: 'Tolong saya', vi: 'Giúp tôi' }
+  };
+
+  const LANG_CODES = { zh: 'zh-TW', en: 'en-US', ja: 'ja-JP', ko: 'ko-KR', id: 'id-ID', vi: 'vi-VN', nan: 'nan-TW' };
+  const LANG_LABELS = { zh: '中文', en: 'English', ja: '日本語', ko: '한국어', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', nan: '台語' };
+  function getPhraseText(phrase) {
+    if (!phrase) return '';
+    if (state.lang === 'zh' || !LANG_PHRASES[phrase.id]) return phrase.text;
+    return LANG_PHRASES[phrase.id][state.lang] || phrase.text;
+  }
+
+  async function getPhraseSpeech(phrase) {
+    if (!phrase) return '';
+    if (state.lang === 'zh') return phrase.text;
+    const local = LANG_PHRASES[phrase.id] && LANG_PHRASES[phrase.id][state.lang];
+    if (local) return local;
+    const cached = getCachedTranslation(phrase.text);
+    if (cached) return cached;
+    const translated = await translateText(phrase.text);
+    if (translated && translated !== phrase.text) setCachedTranslation(phrase.text, translated);
+    return translated || phrase.text;
+  }
+
+  function getCachedTranslation(text) {
+    try {
+      const key = 'aac_tr_' + state.lang + '_' + text;
+      return localStorage.getItem(key) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setCachedTranslation(text, translated) {
+    try {
+      localStorage.setItem('aac_tr_' + state.lang + '_' + text, translated);
+    } catch (e) {}
+  }
+
+  function getCatName(cat) {
+    if (!cat || state.lang === 'zh' || !LANG_CATS[cat.id]) return cat ? cat.name : '';
+    return LANG_CATS[cat.id][state.lang] || cat.name;
+  }
+
+  function getCoreText(zh) {
+    if (state.lang === 'zh' || !LANG_CORE[zh]) return zh;
+    return LANG_CORE[zh][state.lang] || zh;
+  }
   let state = {
     categories: [],
     currentCategoryId: 'body',
     message: [],
+    messageSpeech: [],
+    lastRemoved: null,
+    specialView: null,
+    searchQuery: '',
     pin: DEFAULT_PIN,
     caregiverUnlocked: false,
     voiceRate: 1.0,
     voiceVolume: 1.0,
+    voiceProfiles: { adult: 'default', child: 'female' },
+    bilingual: true,
     recent: [],
     favorites: [],
     mode: 'adult',
-    childCategories: []
+    childCategories: [],
+    taigiCategories: [],
+    taigiMode: false,
+    textMode: false,
+    taigiMessage: [],
+    emergencyBackup: null,
+    lang: 'zh'
   };
 
   // ===== DOM =====
@@ -1500,7 +2444,24 @@ body.child-mode .core-btn {
     voiceRate: $('#voice-rate'),
     voiceVolume: $('#voice-volume'),
     rateValue: $('#rate-value'),
-    volumeValue: $('#volume-value')
+    volumeValue: $('#volume-value'),
+    taigiRecorderList: $('#taigi-recorder-list'),
+    menuVoiceRate: $('#menu-voice-rate'),
+    menuVoiceVolume: $('#menu-voice-volume'),
+    menuRateValue: $('#menu-rate-value'),
+    menuVolumeValue: $('#menu-volume-value'),
+    menuVoiceGender: $('#menu-voice-gender'),
+    voiceNotice: $('#voice-notice'),
+    phraseRecorderList: $('#phrase-recorder-list'),
+    viewTitle: $('#view-title'),
+    searchInput: $('#phrase-search-input'),
+    searchClear: $('#phrase-search-clear'),
+    emergencyStatus: $('#emergency-status'),
+    emergencyCancel: $('#btn-emergency-cancel'),
+    firstPinSection: $('#first-pin-section'),
+    firstPinNew: $('#first-pin-new'),
+    firstPinConfirm: $('#first-pin-confirm'),
+    firstPinError: $('#first-pin-error')
   };
 
   // ===== Storage =====
@@ -1513,20 +2474,43 @@ body.child-mode .core-btn {
         state.pin = data.pin || DEFAULT_PIN;
         state.voiceRate = data.voiceRate ?? 1.0;
         state.voiceVolume = data.voiceVolume ?? 1.0;
-        state.recent = data.recent || [];
-        state.favorites = data.favorites || [];
+        state.voiceProfiles = {
+          adult: ['default', 'male', 'female'].includes(data.voiceProfiles?.adult) ? data.voiceProfiles.adult : 'default',
+          child: ['default', 'male', 'female'].includes(data.voiceProfiles?.child) ? data.voiceProfiles.child : 'female'
+        };
+        state.bilingual = data.bilingual !== false;
+        state.recent = Array.isArray(data.recent) ? data.recent : [];
+        state.favorites = Array.isArray(data.favorites) ? data.favorites : [];
         state.currentCategoryId = data.lastCategory || 'body';
         state.mode = data.mode === 'child' ? 'child' : 'adult';
         state.childCategories = data.childCategories || structuredClone(CHILD_CATEGORIES);
+        state.taigiCategories = data.taigiCategories || structuredClone(TAIGI_CATEGORIES);
+        state.taigiMode = data.taigiMode === true;
+        state.textMode = data.textMode === true;
+        state.lang = ['zh','en','ja','ko','id','vi'].includes(data.lang) ? data.lang : 'zh';
         mergeNewDefaults();
       } else {
         state.categories = structuredClone(DEFAULT_CATEGORIES);
         state.childCategories = structuredClone(CHILD_CATEGORIES);
+        state.taigiCategories = structuredClone(TAIGI_CATEGORIES);
       }
     } catch (e) {
       console.error('Load error', e);
       state.categories = structuredClone(DEFAULT_CATEGORIES);
+      state.childCategories = structuredClone(CHILD_CATEGORIES);
+      state.taigiCategories = structuredClone(TAIGI_CATEGORIES);
+      state.mode = 'adult';
+      state.taigiMode = false;
+      state.textMode = false;
+      state.currentCategoryId = 'body';
+      state.message = [];
+      state.messageSpeech = [];
+      state.taigiMessage = [];
     }
+  }
+
+  function isValidCategoryList(value) {
+    return Array.isArray(value) && value.every(cat => cat && typeof cat.id === 'string' && Array.isArray(cat.phrases));
   }
 
   function mergeList(targetArr, defaults) {
@@ -1549,34 +2533,101 @@ body.child-mode .core-btn {
       state.childCategories = structuredClone(CHILD_CATEGORIES);
     }
     mergeList(state.childCategories, CHILD_CATEGORIES);
+    const childFamily = state.childCategories.find(c => c.id === 'family');
+    if (childFamily) {
+      const familyText = { cfa3: '哥哥', cfa4: '姐姐' };
+      childFamily.phrases.forEach(p => { if (familyText[p.id]) p.text = familyText[p.id]; });
+    }
+    if (!state.taigiCategories || !state.taigiCategories.length) {
+      state.taigiCategories = structuredClone(TAIGI_CATEGORIES);
+    }
+    mergeList(state.taigiCategories, TAIGI_CATEGORIES);
     saveData();
   }
 
   function getCats() {
+    if (state.taigiMode) return state.taigiCategories;
     return state.mode === 'child' ? state.childCategories : state.categories;
   }
 
   function applyMode() {
     const child = state.mode === 'child';
-    document.body.classList.toggle('child-mode', child);
+    document.body.classList.toggle('child-mode', child && !state.taigiMode);
+    document.body.classList.toggle('taigi-mode', state.taigiMode);
+    document.body.classList.toggle('text-mode', state.textMode);
     const title = document.querySelector('.app-title');
-    if (title) title.textContent = child ? '兒童溝通' : '輔助溝通';
+    if (title) title.textContent = state.taigiMode ? '台語看圖' : (child ? '兒童溝通' : '輔助溝通');
     const em = document.getElementById('btn-emergency');
-    if (em) em.textContent = child ? '🚨 快來幫我' : '🚨 緊急求助';
+    if (em) em.textContent = state.textMode
+      ? (state.taigiMode ? '緊急' : (child ? '快來幫我' : '緊急求助'))
+      : (state.taigiMode ? '🚨 緊急' : (child ? '🚨 快來幫我' : '🚨 緊急求助'));
     const modeBtn = document.getElementById('btn-mode');
-    if (modeBtn) modeBtn.textContent = child ? '👨‍⚕️ 成人' : '🧒 兒童';
+    if (modeBtn) modeBtn.textContent = state.textMode ? (child ? '成人' : '兒童') : (child ? '👨‍⚕️ 成人' : '🧒 兒童');
+    const taigiBtn = document.getElementById('btn-taigi');
+    if (taigiBtn) {
+      taigiBtn.textContent = state.textMode
+        ? (state.taigiMode ? '台語：開' : '台語看圖')
+        : (state.taigiMode ? '🗣️ 台語：開' : '🗣️ 台語看圖');
+      taigiBtn.classList.toggle('is-on', state.taigiMode);
+      taigiBtn.setAttribute('aria-pressed', String(state.taigiMode));
+    }
     if (state.message.length === 0 && els.messageDisplay) {
-      els.messageDisplay.textContent = child ? '點一點，告訴大家你想說什麼' : '點選下方按鈕開始溝通…';
+      els.messageDisplay.textContent = state.textMode
+        ? (state.taigiMode ? '點選台語文字開始溝通' : '點選文字開始溝通')
+        : (state.taigiMode ? '點圖就會講台語' : (child ? '點一點，告訴大家你想說什麼' : '點選下方按鈕開始溝通…'));
     }
     const ids = getCats().map(c => c.id);
-    if (!ids.includes(state.currentCategoryId)) state.currentCategoryId = 'body';
+    const fallbackCategory = state.taigiMode ? 'tg-basic' : 'body';
+    if (!ids.includes(state.currentCategoryId)) state.currentCategoryId = fallbackCategory;
     renderCore();
     renderCategories();
     renderPhrases();
+    updateLangUi();
+    updateTaigiUi();
+    updateTextModeUi();
+    updateVoiceSettingsUi();
+    updateMessageDisplay();
+    if (els.categoryNav) els.categoryNav.scrollLeft = 0;
+    if (state.caregiverUnlocked) {
+      renderCaregiverSelects();
+      renderTaigiRecorder();
+      renderPhraseRecorder();
+    }
   }
 
   function setMode(mode) {
+    stopTaigiPlayback();
     state.mode = mode;
+    state.taigiMode = false;
+    state.taigiMessage = [];
+    state.lastRemoved = null;
+    state.currentCategoryId = 'body';
+    state.specialView = null;
+    state.searchQuery = '';
+    updateSearchUi();
+    saveData();
+    applyMode();
+    closeMenu();
+  }
+
+  function setTextMode(enabled) {
+    state.textMode = Boolean(enabled);
+    saveData();
+    applyMode();
+    closeMenu();
+  }
+
+  function setTaigiMode(enabled) {
+    stopTaigiPlayback();
+    state.taigiMode = Boolean(enabled);
+    state.taigiMessage = [];
+    state.message = [];
+    state.messageSpeech = [];
+    state.lastRemoved = null;
+    state.currentCategoryId = state.taigiMode ? 'tg-basic' : 'body';
+    state.specialView = null;
+    state.searchQuery = '';
+    updateSearchUi();
     saveData();
     applyMode();
     closeMenu();
@@ -1589,11 +2640,17 @@ body.child-mode .core-btn {
         pin: state.pin,
         voiceRate: state.voiceRate,
         voiceVolume: state.voiceVolume,
+        voiceProfiles: state.voiceProfiles,
+        bilingual: state.bilingual,
         recent: state.recent.slice(0, 30),
         favorites: state.favorites,
         lastCategory: state.currentCategoryId,
         mode: state.mode,
-        childCategories: state.childCategories
+        childCategories: state.childCategories,
+        taigiCategories: state.taigiCategories,
+        taigiMode: state.taigiMode,
+        textMode: state.textMode,
+        lang: state.lang
       };
       localStorage.setItem('aac_data_v1', JSON.stringify(data));
     } catch (e) {
@@ -1602,24 +2659,207 @@ body.child-mode .core-btn {
   }
 
   // ===== Speech =====
-  function speak(text) {
+  const VOICE_GENDER_LABELS = { default: '系統預設', male: '男聲', female: '女聲' };
+  const FEMALE_VOICE_HINTS = /mei[- ]?jia|ting[- ]?ting|samantha|zira|female|woman|女|美嘉|雅婷|xiaoxiao|huihui|lili/i;
+  const MALE_VOICE_HINTS = /sin[- ]?ji|male|man|男|男聲|david|alex|fred|yunyang/i;
+
+  function currentVoiceProfile() {
+    const key = state.mode === 'child' ? 'child' : 'adult';
+    return state.voiceProfiles[key] || (key === 'child' ? 'female' : 'default');
+  }
+
+  function voiceLanguageMatches(voice, code) {
+    const lang = String(voice.lang || '').toLowerCase();
+    const target = String(code || '').toLowerCase();
+    return lang === target || lang.startsWith(target.slice(0, 2));
+  }
+
+  function voiceMatchesGender(voice, gender) {
+    const label = `${voice.name || ''} ${voice.voiceURI || ''}`;
+    return gender === 'female' ? FEMALE_VOICE_HINTS.test(label) : MALE_VOICE_HINTS.test(label);
+  }
+
+  function showVoiceNotice(message) {
+    if (!els.voiceNotice) return;
+    els.voiceNotice.textContent = message || '';
+    if (message) setTimeout(() => {
+      if (els.voiceNotice && els.voiceNotice.textContent === message) els.voiceNotice.textContent = '';
+    }, 5000);
+  }
+
+  function chooseVoice(code) {
+    if (!window.speechSynthesis) return { voice: null, matched: false };
+    const voices = window.speechSynthesis.getVoices() || [];
+    const languageVoices = voices.filter(v => voiceLanguageMatches(v, code));
+    if (!languageVoices.length) return { voice: null, matched: false };
+    const profile = currentVoiceProfile();
+    const fallback = languageVoices.find(v => v.lang.toLowerCase() === code.toLowerCase()) || languageVoices[0];
+    if (profile === 'default') return { voice: fallback, matched: true };
+    const genderVoice = languageVoices.find(v => voiceMatchesGender(v, profile));
+    return { voice: genderVoice || fallback, matched: Boolean(genderVoice) };
+  }
+
+  function updateVoiceSettingsUi() {
+    if (els.menuVoiceGender) els.menuVoiceGender.value = currentVoiceProfile();
+  }
+
+  function setVoiceProfile(profile) {
+    if (!['default', 'male', 'female'].includes(profile)) return;
+    const key = state.mode === 'child' ? 'child' : 'adult';
+    state.voiceProfiles[key] = profile;
+    saveData();
+    updateVoiceSettingsUi();
+    showVoiceNotice(`已設定${key === 'child' ? '兒童' : '成人'}模式：${VOICE_GENDER_LABELS[profile]}`);
+  }
+
+  function speakWithLang(text, lang) {
     if (!text || !window.speechSynthesis) return;
-
-    window.speechSynthesis.cancel();
-
+    const code = LANG_CODES[lang] || 'zh-TW';
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'zh-TW';
+    utter.lang = code;
     utter.rate = state.voiceRate;
     utter.volume = state.voiceVolume;
     utter.pitch = 1.0;
-
-    // Prefer zh-TW or zh-CN voice
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find(v => v.lang === 'zh-TW' || v.lang === 'zh_TW') ||
-                      voices.find(v => v.lang.startsWith('zh'));
-    if (preferred) utter.voice = preferred;
-
+    const selected = chooseVoice(code);
+    if (selected.voice) utter.voice = selected.voice;
+    if (currentVoiceProfile() !== 'default' && !selected.matched) {
+      showVoiceNotice(`此裝置無可用${VOICE_GENDER_LABELS[currentVoiceProfile()]}，已使用預設聲音`);
+    }
+    // iOS 有時會暫停合成，先恢復再說話比較快
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     window.speechSynthesis.speak(utter);
+  }
+
+  function previewVoice() {
+    if (!window.speechSynthesis) {
+      showVoiceNotice('此裝置不支援系統語音');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    speakWithLang('你好，我想喝水', 'zh');
+  }
+
+  function speak(text) {
+    if (!text || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    speakWithLang(text, state.lang);
+  }
+
+  function speakBilingual(chineseText, translatedText) {
+    if (!chineseText || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    if (!state.bilingual) {
+      speakWithLang(translatedText || chineseText, state.lang);
+      return;
+    }
+    speakWithLang(chineseText, 'zh');
+    if (state.lang !== 'zh' && translatedText && translatedText !== chineseText) {
+      speakWithLang(translatedText, state.lang);
+    }
+  }
+
+  function speakMessagePairs(pairs) {
+    if (!pairs.length || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    pairs.forEach(([chineseText, translatedText]) => {
+      if (!state.bilingual) {
+        speakWithLang(translatedText || chineseText, state.lang);
+        return;
+      }
+      speakWithLang(chineseText, 'zh');
+      if (state.lang !== 'zh' && translatedText && translatedText !== chineseText) {
+        speakWithLang(translatedText, state.lang);
+      }
+    });
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    saveData();
+    updateLangUi();
+    applyMode();
+    closeMenu();
+    const announcements = {
+      zh: '已切換為中文',
+      en: 'Switched to English',
+      ja: '日本語に切り替えました',
+      ko: '한국어로 바꿨어요',
+      id: 'Bahasa Indonesia dipilih',
+      vi: 'Đã chuyển sang tiếng Việt'
+    };
+    speak(announcements[lang] || announcements.zh);
+  }
+
+  function updateLangUi() {
+    const btn = document.getElementById('menu-lang');
+    if (btn) btn.textContent = '🌐 語言：' + (LANG_LABELS[state.lang] || '中文');
+    updateBilingualUi();
+  }
+
+  function updateBilingualUi() {
+    const btn = document.getElementById('btn-bilingual');
+    if (!btn) return;
+    btn.textContent = state.textMode
+      ? (state.bilingual ? '雙語：開' : '雙語：關')
+      : (state.bilingual ? '🗣️ 雙語：開' : '🗣️ 雙語：關');
+    btn.classList.toggle('is-off', !state.bilingual);
+    btn.setAttribute('aria-pressed', String(state.bilingual));
+    btn.title = state.bilingual ? '雙語朗讀：先華語，再播放翻譯語言' : '雙語朗讀已關閉：只播放翻譯語言';
+  }
+
+  function toggleBilingual() {
+    state.bilingual = !state.bilingual;
+    saveData();
+    updateBilingualUi();
+  }
+
+  function updateTaigiUi() {
+    if (els.searchInput) els.searchInput.placeholder = state.taigiMode
+      ? '搜尋台語，例如：水、疼、等一下'
+      : '搜尋語句，例如：水、爸爸、痛';
+    const speakBtn = document.getElementById('btn-speak');
+    if (speakBtn) speakBtn.textContent = state.textMode
+      ? (state.taigiMode ? '播放選取' : '朗讀')
+      : (state.taigiMode ? '🔊 播放選取' : '🔊 朗讀');
+    const menuBtn = document.getElementById('menu-mode-taigi');
+    if (menuBtn) menuBtn.textContent = state.textMode
+      ? (state.taigiMode ? '離開台語看圖模式' : '台語看圖模式')
+      : (state.taigiMode ? '🗣️ 離開台語看圖模式' : '🗣️ 台語看圖模式');
+  }
+
+  function updateTextModeUi() {
+    const text = state.textMode;
+    const labels = {
+      'btn-menu': text ? '選單' : '☰',
+      'btn-caregiver': text ? '照顧者' : '⚙️',
+      'btn-close-menu': text ? '關閉' : '✕',
+      'btn-close-caregiver': text ? '關閉' : '✕',
+      'btn-close-help': text ? '關閉' : '✕',
+      'btn-clear': '清除',
+      'menu-caregiver': text ? '照顧者設定' : '⚙️ 照顧者設定',
+      'menu-mode-adult': text ? '切換成人模式' : '👨‍⚕️ 切換成人模式',
+      'menu-mode-child': text ? '切換兒童模式' : '🧒 切換兒童模式',
+      'menu-home': text ? '回到主畫面' : '🏠 回到主畫面',
+      'menu-recent': text ? '最近使用' : '🕒 最近使用',
+      'menu-favorites': text ? '我的最愛' : '⭐ 我的最愛',
+      'menu-tour': text ? '觀看引導' : '🎬 觀看引導',
+      'menu-help': text ? '使用說明' : '📘 使用說明',
+      'menu-about': text ? '關於' : 'ℹ️ 關於',
+      'menu-lang-en': text ? 'English' : '🇬🇧 English',
+      'menu-lang-ja': text ? '日本語' : '🇯🇵 日本語',
+      'menu-lang-ko': text ? '한국어' : '🇰🇷 한국어',
+      'menu-lang-id': text ? 'Bahasa Indonesia' : '🇮🇩 Bahasa Indonesia',
+      'menu-lang-vi': text ? 'Tiếng Việt' : '🇻🇳 Tiếng Việt',
+      'menu-lang-zh': text ? '中文' : '🇹🇼 中文'
+    };
+    Object.entries(labels).forEach(([id, label]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = label;
+    });
+    const langBtn = document.getElementById('menu-lang');
+    if (langBtn) langBtn.textContent = text ? '語言：' + (LANG_LABELS[state.lang] || '中文') : '🌐 語言：' + (LANG_LABELS[state.lang] || '中文');
+    const modeBtn = document.getElementById('menu-mode-text');
+    if (modeBtn) modeBtn.textContent = text ? '離開純文字模式' : '純文字模式';
   }
 
   // Ensure voices are loaded
@@ -1638,6 +2878,25 @@ body.child-mode .core-btn {
     { text: '幫我', cls: 'core-help' }
   ];
 
+  function appendMessageToken(text, speech, phrase = null) {
+    if (!text) return false;
+    const current = state.message.join('');
+    if (state.message.length && text.length > 1 && text.startsWith(current)) {
+      state.message = [text];
+      state.messageSpeech = [speech || text];
+      if (state.taigiMode) state.taigiMessage = phrase ? [phrase] : [];
+    } else if (state.message[state.message.length - 1] === text) {
+      return false;
+    } else {
+      state.message.push(text);
+      state.messageSpeech.push(speech || text);
+      if (state.taigiMode) state.taigiMessage.push(phrase || { text, taigi: speech || text, icon: '💬' });
+    }
+    state.lastRemoved = null;
+    updateMessageDisplay();
+    return true;
+  }
+
   function renderCore() {
     const bar = document.getElementById('core-bar');
     if (!bar) return;
@@ -1645,11 +2904,17 @@ body.child-mode .core-btn {
     CORE_WORDS.forEach((w) => {
       const btn = document.createElement('button');
       btn.className = 'core-btn ' + w.cls;
-      btn.textContent = w.text;
+      const taigi = { '我': '我', '要': '欲', '不': '毋', '好': '好', '痛': '疼', '幫我': '幫我' }[w.text] || w.text;
+      btn.textContent = state.taigiMode ? taigi : w.text;
       btn.addEventListener('click', () => {
-        speak(w.text);
-        state.message.push(w.text);
-        updateMessageDisplay();
+        if (state.taigiMode) {
+          const phrase = { id: 'tg-core-' + w.text, text: taigi, taigi, icon: '💬' };
+          onTaigiPhraseClick(phrase);
+          return;
+        }
+        const spoken = getCoreText(w.text);
+        speak(spoken);
+        appendMessageToken(w.text, spoken);
       });
       bar.appendChild(btn);
     });
@@ -1659,15 +2924,18 @@ body.child-mode .core-btn {
   function renderCategories() {
     els.categoryNav.innerHTML = '';
     getCats().forEach(cat => {
-      if (cat.id === 'emergency') return; // emergency has dedicated button
+      if (cat.id === 'emergency') return;
       const btn = document.createElement('button');
-      btn.className = 'cat-btn' + (cat.id === state.currentCategoryId ? ' active' : '');
+      btn.className = 'cat-btn' + (!state.specialView && !state.searchQuery && cat.id === state.currentCategoryId ? ' active' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', cat.id === state.currentCategoryId);
       btn.dataset.id = cat.id;
       btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span>${cat.name}</span>`;
       btn.addEventListener('click', () => {
         state.currentCategoryId = cat.id;
+        state.specialView = null;
+        state.searchQuery = '';
+        if (els.searchInput) els.searchInput.value = '';
         renderCategories();
         renderPhrases();
         saveData();
@@ -1676,11 +2944,75 @@ body.child-mode .core-btn {
     });
   }
 
+  function phraseIsFavorite(phrase) {
+    return state.favorites.some(item => (item && item.id ? item.id : item) === phrase.id);
+  }
+
+  function toggleFavorite(phrase, event) {
+    event.stopPropagation();
+    if (phraseIsFavorite(phrase)) {
+      state.favorites = state.favorites.filter(item => (item && item.id ? item.id : item) !== phrase.id);
+    } else {
+      state.favorites.unshift({ ...phrase });
+    }
+    saveData();
+    renderPhrases();
+  }
+
+  function createPhraseButton(phrase) {
+    const btn = document.createElement('button');
+    btn.className = 'phrase-btn' + (state.taigiMode ? ' taigi-phrase' : '') + (phraseIsFavorite(phrase) ? ' favorite' : '');
+    btn.dataset.id = phrase.id;
+    btn.setAttribute('aria-label', state.taigiMode ? (phrase.text + '，台語：' + (phrase.taigi || phrase.text)) : phrase.text);
+    btn.title = phrase.text;
+    const icon = document.createElement('span');
+    icon.className = 'phrase-icon';
+    icon.textContent = phrase.icon || '💬';
+    const label = document.createElement('span');
+    label.className = 'phrase-text';
+    label.textContent = phrase.text;
+    const recording = document.createElement('span');
+    recording.className = 'phrase-recording-badge';
+    recording.textContent = '🎙️';
+    recording.title = '已有真人錄音';
+    recording.setAttribute('aria-label', '已有真人錄音');
+    recording.hidden = true;
+    getUserRecording(phrase.id).then(blob => { recording.hidden = !blob; });
+    const favorite = document.createElement('span');
+    favorite.className = 'phrase-favorite' + (phraseIsFavorite(phrase) ? ' is-favorite' : '');
+    favorite.textContent = phraseIsFavorite(phrase) ? '★' : '☆';
+    favorite.title = phraseIsFavorite(phrase) ? '取消收藏' : '加入收藏';
+    favorite.setAttribute('role', 'button');
+    favorite.setAttribute('aria-label', favorite.title);
+    favorite.addEventListener('click', event => toggleFavorite(phrase, event));
+    btn.append(icon, label, recording, favorite);
+    btn.addEventListener('click', () => onPhraseClick(phrase));
+    return btn;
+  }
+
+  function renderPhraseList(phrases, title) {
+    if (els.viewTitle) els.viewTitle.textContent = title || '';
+    els.phrasesGrid.innerHTML = '';
+    if (!phrases.length) {
+      const emptyText = state.specialView === 'favorites'
+        ? '目前還沒有收藏語句，點卡片右上角星號即可收藏。'
+        : state.specialView === 'recent'
+          ? '目前還沒有最近使用的語句。'
+          : state.currentCategoryId === 'custom' && !state.searchQuery
+            ? '目前沒有自訂語句；可從選單新增自己的需求。'
+            : '找不到符合的語句';
+      els.phrasesGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px 20px;font-size:20px;">${emptyText}</p>`;
+      return;
+    }
+    phrases.forEach(phrase => els.phrasesGrid.appendChild(createPhraseButton(phrase)));
+  }
+
   function renderPhrases() {
     const typePanel = document.getElementById('type-panel');
-    if (state.currentCategoryId === 'type') {
+    if (state.currentCategoryId === 'type' && !state.specialView && !state.searchQuery) {
       els.phrasesGrid.classList.add('hidden');
       if (typePanel) typePanel.classList.remove('hidden');
+      if (els.viewTitle) els.viewTitle.textContent = '打字朗讀';
       const box = document.getElementById('type-text');
       if (box) setTimeout(() => box.focus(), 50);
       return;
@@ -1688,46 +3020,95 @@ body.child-mode .core-btn {
     if (typePanel) typePanel.classList.add('hidden');
     els.phrasesGrid.classList.remove('hidden');
 
-    const cat = getCats().find(c => c.id === state.currentCategoryId);
-    els.phrasesGrid.innerHTML = '';
-
-    if (!cat || !cat.phrases.length) {
-      els.phrasesGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px 20px;font-size:20px;">此分類尚無語句<br>請由照顧者新增</p>`;
-      return;
+    let phrases = [];
+    let title = '';
+    if (state.specialView === 'recent') {
+      phrases = state.recent.slice(0, 30);
+      title = '最近使用（位置固定，不會改變分類順序）';
+    } else if (state.specialView === 'favorites') {
+      phrases = state.favorites.map(item => typeof item === 'string' ? { id: item, text: item, icon: '⭐' } : item);
+      title = '我的最愛（點卡片右上角星號可收藏）';
+    } else if (state.searchQuery) {
+      const query = state.searchQuery.toLowerCase();
+      phrases = getCats().flatMap(cat => (cat.phrases || []).map(phrase => ({ ...phrase, catId: cat.id })))
+        .filter(phrase => (phrase.text || '').toLowerCase().includes(query) || (phrase.taigi || '').toLowerCase().includes(query));
+      title = `搜尋結果：${state.searchQuery}`;
+    } else {
+      const cat = getCats().find(c => c.id === state.currentCategoryId);
+      phrases = cat ? cat.phrases : [];
+      title = cat ? cat.name : '';
     }
+    renderPhraseList(phrases, title);
+  }
 
-    cat.phrases.forEach(phrase => {
-      const btn = document.createElement('button');
-      btn.className = 'phrase-btn';
-      btn.dataset.id = phrase.id;
-      btn.innerHTML = `
-        <span class="phrase-icon">${phrase.icon || '💬'}</span>
-        <span>${phrase.text}</span>
-      `;
-      btn.addEventListener('click', () => onPhraseClick(phrase));
-      if (cat.id === 'custom') {
-        btn.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          if (confirm('刪除「' + phrase.text + '」？')) {
-            cat.phrases = cat.phrases.filter(x => x.id !== phrase.id);
-            saveData();
-            renderPhrases();
-          }
-        });
-      }
-      els.phrasesGrid.appendChild(btn);
-    });
+  function updateSearchUi() {
+    if (els.searchInput) els.searchInput.value = state.searchQuery;
+    if (els.searchClear) els.searchClear.classList.toggle('hidden', !state.searchQuery);
   }
 
   function updateMessageDisplay() {
     if (!els.messageDisplay) return;
+    els.messageDisplay.innerHTML = '';
     if (state.message.length === 0) {
-      els.messageDisplay.textContent = '點選下方按鈕開始溝通…';
+      els.messageDisplay.textContent = state.textMode
+        ? (state.taigiMode ? '點選台語文字開始溝通' : '點選文字開始溝通')
+        : (state.taigiMode ? '點選台語圖卡開始溝通' : '點選下方按鈕開始溝通…');
       els.messageDisplay.style.color = '#666';
+      els.messageDisplay.setAttribute('aria-label', state.taigiMode ? '尚未選擇台語語句' : '尚未選擇語句');
     } else {
-      els.messageDisplay.textContent = state.message.join('　');
+      state.message.forEach((text, index) => {
+        const token = document.createElement('button');
+        token.type = 'button';
+        token.className = 'message-token';
+        token.textContent = text;
+        token.title = '點擊刪除「' + text + '」';
+        token.setAttribute('aria-label', '刪除 ' + text);
+        token.addEventListener('click', () => removeMessageAt(index));
+        els.messageDisplay.appendChild(token);
+      });
       els.messageDisplay.style.color = 'var(--accent)';
+      els.messageDisplay.setAttribute('aria-label', state.message.join('、'));
     }
+    const undo = document.getElementById('btn-undo');
+    if (undo) undo.disabled = !state.lastRemoved;
+  }
+
+  function removeMessageAt(index) {
+    if (index < 0 || index >= state.message.length) return;
+    stopTaigiPlayback();
+    state.lastRemoved = {
+      text: state.message[index],
+      speech: state.messageSpeech[index],
+      phrase: state.taigiMode ? state.taigiMessage[index] : null,
+      index
+    };
+    state.message.splice(index, 1);
+    state.messageSpeech.splice(index, 1);
+    if (state.taigiMode) state.taigiMessage.splice(index, 1);
+    updateMessageDisplay();
+    saveData();
+  }
+
+  function backspaceMessage() {
+    if (state.message.length) removeMessageAt(state.message.length - 1);
+  }
+
+  function undoMessage() {
+    if (!state.lastRemoved) return;
+    const item = state.lastRemoved;
+    if (item.type === 'clear') {
+      state.message = item.message.slice();
+      state.messageSpeech = item.messageSpeech.slice();
+      state.taigiMessage = item.taigiMessage.slice();
+    } else {
+      const index = Math.min(item.index, state.message.length);
+      state.message.splice(index, 0, item.text);
+      state.messageSpeech.splice(index, 0, item.speech || item.text);
+      if (state.taigiMode && item.phrase) state.taigiMessage.splice(index, 0, item.phrase);
+    }
+    state.lastRemoved = null;
+    updateMessageDisplay();
+    saveData();
   }
 
   function renderCaregiverSelects() {
@@ -1763,34 +3144,554 @@ body.child-mode .core-btn {
     });
   }
 
-  // ===== Actions =====
-  function onPhraseClick(phrase) {
-    speak(phrase.text);
-    state.message.push(phrase.text);
-    updateMessageDisplay();
+  // ===== Taiwanese recordings =====
+  let taigiDbPromise = null;
+  let activeTaigiRecorder = null;
+  let activeTaigiStream = null;
+  let activeTaigiRecordingId = null;
+  let activeTaigiChunks = [];
+  let activeTaigiAudio = null;
 
-    // Recent
+  function openTaigiDb() {
+    if (!window.indexedDB) return Promise.resolve(null);
+    if (taigiDbPromise) return taigiDbPromise;
+    taigiDbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open('aac-taigi-audio-v1', 2);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains('recordings')) db.createObjectStore('recordings');
+        if (!db.objectStoreNames.contains('userRecordings')) db.createObjectStore('userRecordings');
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    }).catch(() => null);
+    return taigiDbPromise;
+  }
+
+  function storeUserRecording(id, blob) {
+    return openTaigiDb().then(db => new Promise((resolve, reject) => {
+      if (!db) return reject(new Error('此裝置不支援錄音儲存'));
+      const tx = db.transaction('userRecordings', 'readwrite');
+      tx.objectStore('userRecordings').put(blob, id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    }));
+  }
+
+  function getUserRecording(id) {
+    return openTaigiDb().then(db => new Promise(resolve => {
+      if (!db || !db.objectStoreNames.contains('userRecordings')) return resolve(null);
+      const tx = db.transaction('userRecordings', 'readonly');
+      const request = tx.objectStore('userRecordings').get(id);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => resolve(null);
+    }));
+  }
+
+  function removeUserRecording(id) {
+    return openTaigiDb().then(db => new Promise(resolve => {
+      if (!db || !db.objectStoreNames.contains('userRecordings')) return resolve();
+      const tx = db.transaction('userRecordings', 'readwrite');
+      tx.objectStore('userRecordings').delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    }));
+  }
+
+  function storeTaigiAudio(id, blob) {
+    return openTaigiDb().then(db => new Promise((resolve, reject) => {
+      if (!db) return reject(new Error('此裝置不支援錄音儲存'));
+      const tx = db.transaction('recordings', 'readwrite');
+      tx.objectStore('recordings').put(blob, id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    }));
+  }
+
+  async function getTaigiAudio(id) {
+    const db = await openTaigiDb();
+    if (db) {
+      const local = await new Promise(resolve => {
+        const tx = db.transaction('recordings', 'readonly');
+        const request = tx.objectStore('recordings').get(id);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => resolve(null);
+      });
+      // A caregiver's local recording always wins over the bundled default.
+      if (local) return local;
+    }
+    if (!DEFAULT_TAIGI_AUDIO_IDS.has(id)) return null;
+    try {
+      const response = await fetch('./taigi-audio/' + encodeURIComponent(id) + '.mp4', { cache: 'force-cache' });
+      if (!response.ok) return null;
+      const blob = await response.blob();
+      storeTaigiAudio(id, blob).catch(() => {});
+      return blob;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function removeTaigiAudio(id) {
+    return openTaigiDb().then(db => new Promise(resolve => {
+      if (!db) return resolve();
+      const tx = db.transaction('recordings', 'readwrite');
+      tx.objectStore('recordings').delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    }));
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return null;
+    const comma = dataUrl.indexOf(',');
+    if (comma < 0) return null;
+    const header = dataUrl.slice(5, comma);
+    const base64 = dataUrl.slice(comma + 1);
+    const match = header.match(/^([^;]+);base64$/);
+    if (!match) return null;
+    try {
+      const binary = atob(base64);
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      return new Blob([bytes], { type: match[1] });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function exportTaigiRecordings() {
+    const recordings = {};
+    for (const cat of state.taigiCategories || []) {
+      for (const phrase of cat.phrases || []) {
+        const blob = await getTaigiAudio(phrase.id);
+        if (blob) recordings[phrase.id] = await blobToDataUrl(blob);
+      }
+    }
+    return recordings;
+  }
+
+  async function restoreTaigiRecordings(recordings) {
+    if (!recordings || typeof recordings !== 'object') return;
+    for (const [id, dataUrl] of Object.entries(recordings)) {
+      const blob = dataUrlToBlob(dataUrl);
+      if (blob) await storeTaigiAudio(id, blob);
+    }
+  }
+
+  let activeTaigiAudioUrl = null;
+  let taigiPlayToken = 0;
+  let taigiPlaybackTimers = [];
+
+  function stopActiveTaigiAudio() {
+    if (activeTaigiAudio) {
+      activeTaigiAudio.pause();
+      activeTaigiAudio.currentTime = 0;
+      activeTaigiAudio = null;
+    }
+    if (activeTaigiAudioUrl) {
+      URL.revokeObjectURL(activeTaigiAudioUrl);
+      activeTaigiAudioUrl = null;
+    }
+  }
+
+  function stopTaigiPlayback() {
+    taigiPlayToken += 1;
+    taigiPlaybackTimers.forEach(clearTimeout);
+    taigiPlaybackTimers = [];
+    stopActiveTaigiAudio();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  async function playRecordedBlob(blob) {
+    if (!blob) return false;
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    activeTaigiAudio = audio;
+    activeTaigiAudioUrl = url;
+    audio.onended = () => {
+      if (activeTaigiAudio === audio) activeTaigiAudio = null;
+      if (activeTaigiAudioUrl === url) activeTaigiAudioUrl = null;
+      URL.revokeObjectURL(url);
+    };
+    try {
+      await audio.play();
+      return true;
+    } catch (e) {
+      stopActiveTaigiAudio();
+      return false;
+    }
+  }
+
+  async function playUserRecording(phrase) {
+    if (!phrase) return false;
+    const token = ++taigiPlayToken;
+    stopActiveTaigiAudio();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    const blob = await getUserRecording(phrase.id);
+    if (token !== taigiPlayToken || !blob) return false;
+    return playRecordedBlob(blob);
+  }
+
+  async function playTaigiPhrase(phrase) {
+    if (!phrase) return;
+    const token = ++taigiPlayToken;
+    stopActiveTaigiAudio();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    const userBlob = await getUserRecording(phrase.id);
+    if (token !== taigiPlayToken) return;
+    if (userBlob && await playRecordedBlob(userBlob)) return;
+    const blob = await getTaigiAudio(phrase.id);
+    if (token !== taigiPlayToken) return;
+    if (blob && await playRecordedBlob(blob)) return;
+    if (token === taigiPlayToken) {
+      // Fallback: nan-TW works when the device provides a Taiwanese voice.
+      speakWithLang(phrase.taigi || phrase.text, 'nan');
+    }
+  }
+
+  async function startTaigiRecording(phrase) {
+    return startPhraseRecording(phrase);
+  }
+
+  /* Legacy Taiwan recorder UI remains for compatibility; new recordings use userRecordings. */
+  async function startPhraseRecording(phrase) {
+    if (activeTaigiRecorder) {
+      if (activeTaigiRecordingId === phrase.id) activeTaigiRecorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      alert('這支手機不支援錄音，請改用可錄音的瀏覽器。');
+      return;
+    }
+    try {
+      activeTaigiStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const supported = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find(type => MediaRecorder.isTypeSupported(type));
+      activeTaigiRecorder = supported ? new MediaRecorder(activeTaigiStream, { mimeType: supported }) : new MediaRecorder(activeTaigiStream);
+      activeTaigiRecordingId = phrase.id;
+      activeTaigiChunks = [];
+      activeTaigiRecorder.ondataavailable = e => { if (e.data.size) activeTaigiChunks.push(e.data); };
+      activeTaigiRecorder.onstop = async () => {
+        const recorder = activeTaigiRecorder;
+        const blob = new Blob(activeTaigiChunks, { type: recorder.mimeType || 'audio/webm' });
+        try {
+          await storeUserRecording(phrase.id, blob);
+          alert('真人錄音已儲存，只保存在這台裝置。');
+        } catch (e) {
+          alert('錄音儲存失敗，請確認瀏覽器支援 IndexedDB。');
+        }
+        if (activeTaigiStream) activeTaigiStream.getTracks().forEach(track => track.stop());
+        activeTaigiRecorder = null;
+        activeTaigiStream = null;
+        activeTaigiRecordingId = null;
+        activeTaigiChunks = [];
+        renderPhraseRecorder();
+        renderTaigiRecorder();
+        renderPhrases();
+      };
+      activeTaigiRecorder.start();
+      renderPhraseRecorder();
+      renderTaigiRecorder();
+    } catch (e) {
+      if (activeTaigiStream) activeTaigiStream.getTracks().forEach(track => track.stop());
+      activeTaigiRecorder = null;
+      activeTaigiStream = null;
+      activeTaigiRecordingId = null;
+      alert('無法使用麥克風。請允許此網站使用麥克風後，再按一次錄音。');
+    }
+  }
+
+  async function renderPhraseRecorder() {
+    const list = els.phraseRecorderList;
+    if (!list) return;
+    list.innerHTML = '';
+    (getCats() || []).forEach(cat => {
+      if (cat.id === 'type') return;
+      const heading = document.createElement('div');
+      heading.className = 'taigi-recorder-category';
+      heading.textContent = cat.icon + ' ' + getCatName(cat);
+      list.appendChild(heading);
+      (cat.phrases || []).forEach(phrase => {
+        const row = document.createElement('div');
+        row.className = 'taigi-recorder-row';
+        const label = document.createElement('div');
+        label.className = 'taigi-recorder-label';
+        label.textContent = (phrase.icon || '💬') + ' ' + phrase.text;
+        const status = document.createElement('span');
+        status.className = 'taigi-recorder-status';
+        status.textContent = activeTaigiRecordingId === phrase.id ? '錄音中，按停止' : '檢查錄音…';
+        label.appendChild(status);
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.textContent = '▶️';
+        play.title = '播放真人錄音';
+        play.addEventListener('click', async () => {
+          if (!(await playUserRecording(phrase))) alert('這張卡目前沒有真人錄音。');
+        });
+        const record = document.createElement('button');
+        record.type = 'button';
+        record.className = activeTaigiRecordingId === phrase.id ? 'recording' : '';
+        record.textContent = activeTaigiRecordingId === phrase.id ? '⏹' : '🎙️';
+        record.title = activeTaigiRecordingId === phrase.id ? '停止錄音' : '錄製真人聲音';
+        record.addEventListener('click', () => startPhraseRecording(phrase));
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '🗑️';
+        remove.title = '刪除真人錄音';
+        remove.addEventListener('click', async () => {
+          await removeUserRecording(phrase.id);
+          renderPhraseRecorder();
+          renderPhrases();
+        });
+        row.append(label, play, record, remove);
+        list.appendChild(row);
+        getUserRecording(phrase.id).then(blob => {
+          if (activeTaigiRecordingId !== phrase.id) status.textContent = blob ? '已有真人錄音' : '尚未錄音';
+        });
+      });
+    });
+  }
+
+  function renderTaigiRecorder() {
+    const list = els.taigiRecorderList;
+    if (!list) return;
+    list.innerHTML = '';
+    const cats = state.taigiCategories || [];
+    cats.forEach(cat => {
+      const heading = document.createElement('div');
+      heading.className = 'taigi-recorder-category';
+      heading.textContent = cat.icon + ' ' + cat.name;
+      list.appendChild(heading);
+      (cat.phrases || []).forEach(phrase => {
+        const row = document.createElement('div');
+        row.className = 'taigi-recorder-row';
+        const label = document.createElement('div');
+        label.className = 'taigi-recorder-label';
+        label.textContent = phrase.icon + ' ' + phrase.text;
+        const status = document.createElement('span');
+        status.className = 'taigi-recorder-status';
+        status.textContent = activeTaigiRecordingId === phrase.id ? '錄音中，按停止' : '檢查錄音…';
+        label.appendChild(status);
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.textContent = '▶️';
+        play.title = '播放台語';
+        play.addEventListener('click', () => playTaigiPhrase(phrase));
+        const record = document.createElement('button');
+        record.type = 'button';
+        record.className = activeTaigiRecordingId === phrase.id ? 'recording' : '';
+        record.textContent = activeTaigiRecordingId === phrase.id ? '⏹' : '🎙️';
+        record.title = activeTaigiRecordingId === phrase.id ? '停止錄音' : '錄製台語';
+        record.addEventListener('click', () => startTaigiRecording(phrase));
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '🗑️';
+        remove.title = '刪除錄音';
+        remove.addEventListener('click', async () => {
+          await removeUserRecording(phrase.id);
+          await removeTaigiAudio(phrase.id);
+          renderTaigiRecorder();
+        });
+        row.append(label, play, record, remove);
+        list.appendChild(row);
+        getUserRecording(phrase.id).then(blob => {
+          if (activeTaigiRecordingId !== phrase.id) status.textContent = blob ? '已有真人錄音' : '尚未錄音';
+        });
+      });
+    });
+  }
+
+  async function onTaigiPhraseClick(phrase) {
+    stopTaigiPlayback();
+    appendMessageToken(phrase.text, phrase.taigi || phrase.text, phrase);
+    state.recent = state.recent.filter(r => r.id !== phrase.id);
+    state.recent.unshift({ ...phrase, catId: state.currentCategoryId });
+    if (state.recent.length > 30) state.recent.pop();
+    updateMessageDisplay();
+    saveData();
+    await playTaigiPhrase(phrase);
+  }
+
+  // ===== Actions =====
+  async function onPhraseClick(phrase) {
+    if (state.taigiMode) {
+      onTaigiPhraseClick(phrase);
+      return;
+    }
+    const text = phrase.text;
+    const local = state.lang === 'zh'
+      ? text
+      : ((LANG_PHRASES[phrase.id] && LANG_PHRASES[phrase.id][state.lang]) || getCachedTranslation(phrase.text) || '');
+    if (local) appendMessageToken(text, local);
+    else appendMessageToken(text, text);
+
+    const hasRecording = await playUserRecording(phrase);
+    if (!hasRecording) {
+      if (local) speakBilingual(text, local);
+      else {
+        speakWithLang(text, 'zh');
+        getPhraseSpeech(phrase).then((spoken) => {
+          if (spoken && spoken !== text) {
+            const index = state.messageSpeech.length - 1;
+            if (state.message[index] === text) state.messageSpeech[index] = spoken;
+            speakWithLang(spoken, state.lang);
+          }
+        });
+      }
+    }
+
     state.recent = state.recent.filter(r => r.id !== phrase.id);
     state.recent.unshift({ ...phrase, catId: state.currentCategoryId });
     if (state.recent.length > 30) state.recent.pop();
     saveData();
   }
 
+  async function translateText(text) {
+    if (!text || state.lang === 'zh') return text;
+    const pair = { en: 'zh-TW|en', ja: 'zh-TW|ja', ko: 'zh-TW|ko', id: 'zh-TW|id', vi: 'zh-TW|vi' }[state.lang];
+    if (!pair) return text;
+    try {
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + pair;
+      const res = await fetch(url);
+      const data = await res.json();
+      const out = data && data.responseData && data.responseData.translatedText;
+      if (out && !/INVALID|QUERY LENGTH/i.test(out)) return out;
+    } catch (e) {
+      console.error('translate', e);
+    }
+    return text;
+  }
+
+  async function speakTyped(text, mode) {
+    if (!text) return;
+    const translated = await translateText(text);
+    speakBilingual(text, translated);
+    if (mode === 'replace') {
+      state.message = [text];
+      state.messageSpeech = [translated];
+      state.lastRemoved = null;
+    } else {
+      state.message.push(text);
+      state.messageSpeech.push(translated);
+      state.lastRemoved = null;
+    }
+    updateMessageDisplay();
+    return translated;
+  }
+
   function speakMessage() {
     if (state.message.length === 0) return;
-    speak(state.message.join('，'));
+    if (state.taigiMode) {
+      stopTaigiPlayback();
+      state.taigiMessage.forEach((phrase, index) => {
+        taigiPlaybackTimers.push(setTimeout(() => playTaigiPhrase(phrase), index * 1200));
+      });
+      return;
+    }
+    const speech = state.message.map((text, index) => [text, state.messageSpeech[index] || text]);
+    speakMessagePairs(speech);
+  }
+
+  function stopSpeech() {
+    stopTaigiPlayback();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
   }
 
   function clearMessage() {
+    stopTaigiPlayback();
+    if (!state.message.length) return;
+    state.lastRemoved = {
+      type: 'clear',
+      message: state.message.slice(),
+      messageSpeech: state.messageSpeech.slice(),
+      taigiMessage: state.taigiMessage.slice()
+    };
     state.message = [];
+    state.messageSpeech = [];
+    state.taigiMessage = [];
     updateMessageDisplay();
+    saveData();
+  }
+
+  let emergencyTimer = null;
+
+  function restoreEmergencyMessage() {
+    if (!state.emergencyBackup) return;
+    state.message = state.emergencyBackup.message.slice();
+    state.messageSpeech = state.emergencyBackup.messageSpeech.slice();
+    state.taigiMessage = state.emergencyBackup.taigiMessage.slice();
+    state.emergencyBackup = null;
+    updateMessageDisplay();
+    saveData();
+  }
+
+  function setEmergencyFeedback(active, message) {
+    const btn = $('#btn-emergency');
+    if (btn) btn.classList.toggle('alerting', active);
+    if (els.emergencyStatus) {
+      els.emergencyStatus.textContent = message || '';
+      els.emergencyStatus.classList.toggle('active', active);
+    }
+    if (els.emergencyCancel) els.emergencyCancel.classList.toggle('hidden', !active);
+    if (emergencyTimer) { clearTimeout(emergencyTimer); emergencyTimer = null; }
+    if (!active) restoreEmergencyMessage();
+    if (active) {
+      emergencyTimer = setTimeout(() => {
+        setEmergencyFeedback(false, '緊急朗讀已結束；若旁人沒有聽見，請再按一次。');
+      }, 10000);
+    }
+  }
+
+  function cancelEmergency() {
+    stopTaigiPlayback();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    setEmergencyFeedback(false, '已取消緊急朗讀');
+    setTimeout(() => { if (els.emergencyStatus) els.emergencyStatus.textContent = ''; }, 2500);
   }
 
   function emergencySpeak() {
-    const texts = ['緊急！請馬上過來！', '我需要緊急協助！', '救我！'];
-    const text = texts[Math.floor(Math.random() * texts.length)];
-    speak(text);
-    // Also flash or something, but keep simple
+    if (!state.emergencyBackup) {
+      state.emergencyBackup = {
+        message: state.message.slice(),
+        messageSpeech: state.messageSpeech.slice(),
+        taigiMessage: state.taigiMessage.slice()
+      };
+    }
+    setEmergencyFeedback(true, '緊急求助語音已啟動，請確認旁人已聽見；本按鈕不會自動撥打電話。');
+    if (state.taigiMode) {
+      const emergency = state.taigiCategories.find(cat => cat.id === 'tg-emergency');
+      const phrase = emergency && emergency.phrases[0];
+      if (phrase) {
+        playTaigiPhrase(phrase);
+      }
+      const btn = $('#btn-emergency');
+      btn.style.transform = 'scale(1.05)';
+      setTimeout(() => btn.style.transform = '', 200);
+      return;
+    }
+    const map = {
+      zh: ['緊急！請馬上過來！', '我需要緊急協助！', '救我！'],
+      en: ['Emergency! Please come now!', 'I need emergency help!', 'Help me!'],
+      ja: ['緊急です！すぐに来てください！', '緊急の助けが必要です！', '助けてください！'],
+      ko: ['긴급입니다! 지금 바로 와 주세요!', '응급 도움이 필요해요!', '도와주세요!'],
+      id: ['Darurat! Tolong datang sekarang!', 'Saya membutuhkan bantuan darurat!', 'Tolong saya!'],
+      vi: ['Khẩn cấp! Hãy đến ngay!', 'Tôi cần trợ giúp khẩn cấp!', 'Cứu tôi!']
+    };
+    const index = Math.floor(Math.random() * map.zh.length);
+    const texts = map[state.lang] || map.zh;
+    const emergencyCategory = getCats().find(cat => cat.id === 'emergency');
+    const emergencyPhrase = emergencyCategory && emergencyCategory.phrases && emergencyCategory.phrases[0];
+    playUserRecording(emergencyPhrase).then(hasRecording => {
+      if (!hasRecording) speakBilingual(map.zh[index], texts[index]);
+    });
     const btn = $('#btn-emergency');
     btn.style.transform = 'scale(1.05)';
     setTimeout(() => btn.style.transform = '', 200);
@@ -1799,13 +3700,37 @@ body.child-mode .core-btn {
   // ===== Caregiver =====
   function openCaregiver() {
     state.caregiverUnlocked = false;
-    els.pinSection.classList.remove('hidden');
+    const needsFirstPin = state.pin === DEFAULT_PIN;
+    els.pinSection.classList.toggle('hidden', needsFirstPin);
+    if (els.firstPinSection) els.firstPinSection.classList.toggle('hidden', !needsFirstPin);
     els.caregiverTools.classList.add('hidden');
     els.pinInput.value = '';
     els.pinError.classList.add('hidden');
+    if (els.firstPinError) els.firstPinError.classList.add('hidden');
     els.caregiverPanel.classList.remove('hidden');
     els.overlay.classList.remove('hidden');
-    setTimeout(() => els.pinInput.focus(), 100);
+    setTimeout(() => (needsFirstPin ? els.firstPinNew : els.pinInput).focus(), 100);
+  }
+
+  function saveFirstPin() {
+    const first = els.firstPinNew.value.trim();
+    const confirmPin = els.firstPinConfirm.value.trim();
+    if (!/^\d{4,6}$/.test(first) || first === DEFAULT_PIN || first !== confirmPin) {
+      els.firstPinError.classList.remove('hidden');
+      return;
+    }
+    state.pin = first;
+    saveData();
+    els.firstPinSection.classList.add('hidden');
+    state.caregiverUnlocked = true;
+    els.caregiverTools.classList.remove('hidden');
+    els.voiceRate.value = state.voiceRate;
+    els.voiceVolume.value = state.voiceVolume;
+    els.rateValue.textContent = state.voiceRate.toFixed(1);
+    els.volumeValue.textContent = state.voiceVolume.toFixed(1);
+    renderCaregiverSelects();
+    renderTaigiRecorder();
+    renderPhraseRecorder();
   }
 
   function closeCaregiver() {
@@ -1825,6 +3750,8 @@ body.child-mode .core-btn {
       els.rateValue.textContent = state.voiceRate.toFixed(1);
       els.volumeValue.textContent = state.voiceVolume.toFixed(1);
       renderCaregiverSelects();
+      renderTaigiRecorder();
+      renderPhraseRecorder();
     } else {
       els.pinError.classList.remove('hidden');
       els.pinInput.value = '';
@@ -1844,8 +3771,9 @@ body.child-mode .core-btn {
     if (!cat) return;
 
     const newPhrase = {
-      id: 'c' + Date.now(),
+      id: (state.taigiMode ? 'tg-custom-' : 'c') + Date.now(),
       text,
+      taigi: state.taigiMode ? text : undefined,
       icon
     };
     cat.phrases.push(newPhrase);
@@ -1860,6 +3788,7 @@ body.child-mode .core-btn {
   // ===== Menu =====
   function openMenu() {
     els.sideMenu.classList.remove('hidden');
+    els.sideMenu.scrollTop = 0;
     els.overlay.classList.remove('hidden');
   }
 
@@ -1874,17 +3803,35 @@ body.child-mode .core-btn {
   function bindEvents() {
     // Message
     $('#btn-speak').addEventListener('click', speakMessage);
+    $('#btn-stop').addEventListener('click', stopSpeech);
+    $('#btn-menu-stop').addEventListener('click', stopSpeech);
+    els.menuVoiceGender.addEventListener('change', () => setVoiceProfile(els.menuVoiceGender.value));
+    $('#btn-voice-preview').addEventListener('click', previewVoice);
+    $('#btn-bilingual').addEventListener('click', toggleBilingual);
+    $('#btn-undo').addEventListener('click', undoMessage);
+    $('#btn-backspace').addEventListener('click', backspaceMessage);
     $('#btn-clear').addEventListener('click', clearMessage);
+    els.searchInput.addEventListener('input', () => {
+      state.searchQuery = els.searchInput.value.trim();
+      state.specialView = null;
+      updateSearchUi();
+      renderCategories();
+      renderPhrases();
+    });
+    els.searchClear.addEventListener('click', () => {
+      state.searchQuery = '';
+      state.specialView = null;
+      updateSearchUi();
+      renderCategories();
+      renderPhrases();
+    });
 
     // Free text
-    $('#btn-speak-text').addEventListener('click', () => {
+    $('#btn-speak-text').addEventListener('click', async () => {
       const t = els.freeText.value.trim();
-      if (t) {
-        speak(t);
-        state.message.push(t);
-        updateMessageDisplay();
-        els.freeText.value = '';
-      }
+      if (!t) return;
+      await speakTyped(t, 'add');
+      els.freeText.value = '';
     });
     els.freeText.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -1894,19 +3841,15 @@ body.child-mode .core-btn {
     });
 
     const typeText = $('#type-text');
-    $('#btn-type-speak').addEventListener('click', () => {
+    $('#btn-type-speak').addEventListener('click', async () => {
       const t = typeText.value.trim();
       if (!t) return;
-      speak(t);
-      state.message = [t];
-      updateMessageDisplay();
+      await speakTyped(t, 'replace');
     });
-    $('#btn-type-add').addEventListener('click', () => {
+    $('#btn-type-add').addEventListener('click', async () => {
       const t = typeText.value.trim();
       if (!t) return;
-      speak(t);
-      state.message.push(t);
-      updateMessageDisplay();
+      await speakTyped(t, 'add');
       typeText.value = '';
     });
 
@@ -1941,11 +3884,14 @@ body.child-mode .core-btn {
 
     // Emergency
     $('#btn-emergency').addEventListener('click', emergencySpeak);
+    $('#btn-emergency-cancel').addEventListener('click', cancelEmergency);
 
     // Caregiver
     $('#btn-caregiver').addEventListener('click', openCaregiver);
     $('#btn-close-caregiver').addEventListener('click', closeCaregiver);
     $('#btn-pin-submit').addEventListener('click', tryUnlock);
+    $('#btn-save-first-pin').addEventListener('click', saveFirstPin);
+    els.firstPinConfirm.addEventListener('keydown', e => { if (e.key === 'Enter') saveFirstPin(); });
     els.pinInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') tryUnlock();
     });
@@ -1960,6 +3906,20 @@ body.child-mode .core-btn {
     els.voiceVolume.addEventListener('input', () => {
       state.voiceVolume = parseFloat(els.voiceVolume.value);
       els.volumeValue.textContent = state.voiceVolume.toFixed(1);
+      els.menuVoiceVolume.value = state.voiceVolume;
+      els.menuVolumeValue.textContent = state.voiceVolume.toFixed(1);
+      saveData();
+    });
+    els.menuVoiceRate.addEventListener('input', () => {
+      state.voiceRate = parseFloat(els.menuVoiceRate.value);
+      els.rateValue.textContent = state.voiceRate.toFixed(1);
+      els.menuRateValue.textContent = state.voiceRate.toFixed(1);
+      saveData();
+    });
+    els.menuVoiceVolume.addEventListener('input', () => {
+      state.voiceVolume = parseFloat(els.menuVoiceVolume.value);
+      els.volumeValue.textContent = state.voiceVolume.toFixed(1);
+      els.menuVolumeValue.textContent = state.voiceVolume.toFixed(1);
       saveData();
     });
 
@@ -1976,14 +3936,20 @@ body.child-mode .core-btn {
       }
     });
 
-    $('#btn-export').addEventListener('click', () => {
+    $('#btn-export').addEventListener('click', async () => {
       const data = {
         categories: state.categories,
         childCategories: state.childCategories,
+        taigiCategories: state.taigiCategories,
+        taigiMode: state.taigiMode,
+        textMode: state.textMode,
         mode: state.mode,
         pin: state.pin,
         voiceRate: state.voiceRate,
         voiceVolume: state.voiceVolume,
+        voiceProfiles: state.voiceProfiles,
+        bilingual: state.bilingual,
+        taigiRecordings: await exportTaigiRecordings(),
         exportedAt: new Date().toISOString()
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -2002,24 +3968,38 @@ body.child-mode .core-btn {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = async (ev) => {
         try {
           const data = JSON.parse(ev.target.result);
-          if (data.categories) {
-            state.categories = data.categories;
-            if (data.childCategories) state.childCategories = data.childCategories;
-            if (data.mode) state.mode = data.mode;
-            if (data.pin) state.pin = data.pin;
-            if (data.voiceRate) state.voiceRate = data.voiceRate;
-            if (data.voiceVolume) state.voiceVolume = data.voiceVolume;
-            saveData();
-            renderCategories();
-            renderPhrases();
-            renderCaregiverSelects();
-            alert('匯入成功！');
-          } else {
+          if (!isValidCategoryList(data.categories)) {
             alert('檔案格式不正確');
+            return;
           }
+          state.categories = data.categories;
+          state.childCategories = isValidCategoryList(data.childCategories) ? data.childCategories : structuredClone(CHILD_CATEGORIES);
+          state.taigiCategories = isValidCategoryList(data.taigiCategories) ? data.taigiCategories : structuredClone(TAIGI_CATEGORIES);
+          state.taigiMode = data.taigiMode === true;
+          state.textMode = data.textMode === true;
+          state.mode = data.mode === 'child' ? 'child' : 'adult';
+          state.currentCategoryId = state.taigiMode ? 'tg-basic' : 'body';
+          if (data.pin) state.pin = data.pin;
+          if (typeof data.voiceRate === 'number') state.voiceRate = data.voiceRate;
+          if (typeof data.voiceVolume === 'number') state.voiceVolume = data.voiceVolume;
+          if (data.voiceProfiles && typeof data.voiceProfiles === 'object') {
+            state.voiceProfiles = {
+              adult: ['default', 'male', 'female'].includes(data.voiceProfiles.adult) ? data.voiceProfiles.adult : state.voiceProfiles.adult,
+              child: ['default', 'male', 'female'].includes(data.voiceProfiles.child) ? data.voiceProfiles.child : state.voiceProfiles.child
+            };
+          }
+          if (typeof data.bilingual === 'boolean') state.bilingual = data.bilingual;
+          state.message = [];
+          state.messageSpeech = [];
+          state.taigiMessage = [];
+          mergeNewDefaults();
+          await restoreTaigiRecordings(data.taigiRecordings);
+          applyMode();
+          updateBilingualUi();
+          alert('匯入成功！');
         } catch (err) {
           alert('匯入失敗：' + err.message);
         }
@@ -2030,15 +4010,18 @@ body.child-mode .core-btn {
 
     $('#btn-reset').addEventListener('click', () => {
       if (confirm('確定要還原成預設語句嗎？自訂內容會消失！')) {
-        if (state.mode === 'child') {
+        if (state.taigiMode) {
+          state.taigiCategories = structuredClone(TAIGI_CATEGORIES);
+        } else if (state.mode === 'child') {
           state.childCategories = structuredClone(CHILD_CATEGORIES);
         } else {
           state.categories = structuredClone(DEFAULT_CATEGORIES);
         }
         saveData();
-        renderCategories();
-        renderPhrases();
+        applyMode();
         renderCaregiverSelects();
+        renderTaigiRecorder();
+        renderPhraseRecorder();
         alert('已還原預設');
       }
     });
@@ -2047,39 +4030,50 @@ body.child-mode .core-btn {
     $('#btn-mode').addEventListener('click', () => {
       setMode(state.mode === 'child' ? 'adult' : 'child');
     });
+    $('#btn-taigi').addEventListener('click', () => setTaigiMode(!state.taigiMode));
     $('#menu-mode-adult').addEventListener('click', () => setMode('adult'));
     $('#menu-mode-child').addEventListener('click', () => setMode('child'));
+    $('#menu-mode-taigi').addEventListener('click', () => setTaigiMode(!state.taigiMode));
+    $('#menu-mode-text').addEventListener('click', () => setTextMode(!state.textMode));
+    $('#menu-caregiver').addEventListener('click', () => { closeMenu(); openCaregiver(); });
+    $('#menu-lang-en').addEventListener('click', () => setLang('en'));
+    $('#menu-lang-ja').addEventListener('click', () => setLang('ja'));
+    $('#menu-lang-ko').addEventListener('click', () => setLang('ko'));
+    $('#menu-lang-id').addEventListener('click', () => setLang('id'));
+    $('#menu-lang-vi').addEventListener('click', () => setLang('vi'));
+    $('#menu-lang-zh').addEventListener('click', () => setLang('zh'));
+    $('#menu-lang').addEventListener('click', () => {
+      const order = ['zh','en','ja','ko','id','vi'];
+      const next = order[(order.indexOf(state.lang) + 1) % order.length];
+      setLang(next);
+    });
 
     $('#btn-menu').addEventListener('click', openMenu);
     $('#btn-close-menu').addEventListener('click', closeMenu);
     $('#menu-home').addEventListener('click', () => {
-      state.currentCategoryId = 'body';
+      state.currentCategoryId = state.taigiMode ? 'tg-basic' : 'body';
+      state.specialView = null;
+      state.searchQuery = '';
+      updateSearchUi();
       renderCategories();
       renderPhrases();
       closeMenu();
     });
     $('#menu-recent').addEventListener('click', () => {
+      state.specialView = 'recent';
+      state.searchQuery = '';
+      updateSearchUi();
+      renderCategories();
+      renderPhrases();
       closeMenu();
-      // Simple recent view
-      els.phrasesGrid.innerHTML = '';
-      if (state.recent.length === 0) {
-        els.phrasesGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px;">尚無最近使用記錄</p>';
-        return;
-      }
-      // Temporarily show recent as phrases
-      state.recent.slice(0, 20).forEach(phrase => {
-        const btn = document.createElement('button');
-        btn.className = 'phrase-btn';
-        btn.innerHTML = `<span class="phrase-icon">${phrase.icon || '💬'}</span><span>${phrase.text}</span>`;
-        btn.addEventListener('click', () => onPhraseClick(phrase));
-        els.phrasesGrid.appendChild(btn);
-      });
-      // Highlight no category
-      $$('.cat-btn').forEach(b => b.classList.remove('active'));
     });
     $('#menu-favorites').addEventListener('click', () => {
+      state.specialView = 'favorites';
+      state.searchQuery = '';
+      updateSearchUi();
+      renderCategories();
+      renderPhrases();
       closeMenu();
-      alert('我的最愛功能即將推出，目前可先使用「自訂」分類收藏常用語。');
     });
     $('#menu-tour').addEventListener('click', () => {
       closeMenu();
@@ -2096,7 +4090,12 @@ body.child-mode .core-btn {
     });
     $('#menu-about').addEventListener('click', () => {
       closeMenu();
-      alert('輔助溝通 AAC\n專為無法講話者設計\n大按鈕、高對比、可自訂語句');
+      $('#about-panel').classList.remove('hidden');
+      els.overlay.classList.remove('hidden');
+    });
+    $('#btn-close-about').addEventListener('click', () => {
+      $('#about-panel').classList.add('hidden');
+      els.overlay.classList.add('hidden');
     });
 
     // Overlay close
@@ -2104,6 +4103,7 @@ body.child-mode .core-btn {
       closeMenu();
       closeCaregiver();
       $('#help-panel').classList.add('hidden');
+      $('#about-panel').classList.add('hidden');
     });
   }
 
@@ -2115,13 +4115,13 @@ body.child-mode .core-btn {
     },
     {
       title: '先點核心詞',
-      text: '上面固定的「我、要、不、好、痛、幫我」位置不會變，可以組句子。',
+      text: '上面固定的「我、要、不、好、痛、幫我」位置不會變；核心詞和整句卡請擇一使用，避免重複。',
       anim: '<div class="tour-demo"><span class="tour-chip on">我</span><span class="tour-chip on">要</span><span class="tour-chip">水</span><span class="tour-finger">👆</span></div>'
     },
     {
       title: '再點下面的格子',
-      text: '先選分類，再點句子。點了會出現在上方句子列。',
-      anim: '<div class="tour-demo"><span class="tour-chip">飲食</span><span class="tour-chip on">喝水</span><span class="tour-finger">👆</span></div>'
+      text: '先選上方的「飲食」分類，再點「水」；選到的文字會出現在句子列，點句子中的字可以刪除。',
+      anim: '<div class="tour-demo"><span class="tour-chip">飲食</span><span class="tour-chip on">水</span><span class="tour-finger">👆</span></div>'
     },
     {
       title: '按朗讀',
@@ -2130,7 +4130,7 @@ body.child-mode .core-btn {
     },
     {
       title: '可以切換模式',
-      text: '右上角可切成人／兒童。選單裡還能再看一次引導。',
+      text: '搜尋欄就在主畫面分類下方；左側選單可開啟收藏、最近使用、模式切換與台語／純文字模式。',
       anim: '<div class="tour-demo"><span class="tour-chip on">🧒 兒童</span><span class="tour-finger">👆</span></div>'
     }
   ];
@@ -2173,10 +4173,19 @@ body.child-mode .core-btn {
     bindEvents();
     applyMode();
     updateMessageDisplay();
+    updateLangUi();
+    updateTaigiUi();
+    updateMessageDisplay();
+    updateSearchUi();
 
     // Set initial rate/volume display
     els.voiceRate.value = state.voiceRate;
     els.voiceVolume.value = state.voiceVolume;
+    els.menuVoiceRate.value = state.voiceRate;
+    els.menuVoiceVolume.value = state.voiceVolume;
+    els.menuRateValue.textContent = state.voiceRate.toFixed(1);
+    els.menuVolumeValue.textContent = state.voiceVolume.toFixed(1);
+    updateVoiceSettingsUi();
 
     $('#tour-next').addEventListener('click', nextTour);
     $('#tour-skip').addEventListener('click', endTour);
